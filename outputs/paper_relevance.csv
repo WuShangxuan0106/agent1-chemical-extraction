@@ -1,4 +1,21 @@
 ﻿paper_id,file_name,doi,title,journal,year,pages,relevance,relevance_score,matched_signals,negative_signals,evidence_page,evidence_quote,notes
+10.1038_s41467-023-39198-7,10.1038_s41467-023-39198-7.pdf,10.1038/s41467-023-39198-7,Voltage-driven control of single-molecule keto-enol equilibrium in a two-terminal junction system,Nature Communications,2023,9,related,173.0,single-molecule junction; molecular junction; break-junction; conductance quantum (G0); conductance histogram / peak; anchoring group; quantum interference; molecular wire / SAM transport,,1,"omerization barrier is also signiﬁcantly
+ reduced. Thus, we could selectively obtain desired and stable tautomers,
+ which leads to signiﬁcant modulation of the single-molecule conductance.
+ This work highlights the concept of single-molecule control of chemical
+ reactions on more than one potential energy surface.
+
+ The control of chemical react",命中分子电导/单分子输运特征，进入数据提取。
+10.1038_s41467-026-73177-y,10.1038_s41467-026-73177-y.pdf,10.1038/s41467-026-73177-y,Single-molecule electrical characterization of photoinduced aggregation evolution,Nature Communications,2026,33,related,256.0,break-junction; single-molecule junction; molecular junction; molecular electronics; conductance histogram / peak; conductance quantum (G0); anchoring group,,3,"d. These
+ S
+stabilized conformations generate distinct ratiometric conductance signatures that can be reliably
+ ES
+detected using scanning tunneling microscope-break junction measurements. Time-dependent
+ PR
+irradiation experiments reveal the progressive evolution of aggregation, enabling electrical
+
+ IN
+monitoring of structural cha",命中分子电导/单分子输运特征，进入数据提取。
 anie2018_anie201807257,anie2018_anie201807257.pdf,10.1002/anie.201807257,Breakdown of Curly Arrow Rules in Anthraquinone,Angew. Chem. Int. Ed.,2018,7,related,69.0,single-molecule junction; molecular junction; conductance histogram / peak; quantum interference; anchoring group; conductance quantum (G0); molecular electronics,,2,"nced. A bond is broken if
 single molecules is fundamental to the development of QI based electrons are removed from it; otherwise a bond is formed if electrons
 single molecule electronics. Over the past decade, simple rules such are placed between two atoms. This process is illustrated by curly
@@ -15,6 +32,24 @@ International Edition Chemie www.angewandte.org
 
  Authors: Wenjing Hong, Xiaohui Li, Qingqing Wu, Jie Bai, Songjun
  Hou, Wenlin Jiang, Chun Tang, Hang Song, Xiaoju",命中分子电导/单分子输运特征，进入数据提取。
+anie2024_anie202415978,anie2024_anie202415978.pdf,10.1002/anie.202415978,Single‐Molecule Conductance of Staffanes,Angewandte Chemie International Edition,2024,8,related,85.0,single-molecule junction; break-junction; molecular junction; molecular electronics; conductance histogram / peak; conductance quantum (G0); molecular wire / SAM transport,,1,"e
+ Research Article Chemie
+ www.angewandte.org
+
+ How to cite: Angew. Chem. Int. Ed. 2025, 64, e202415978
+ Molecular Electronics doi.org/10.1002/anie.202415978
+
+Single-Molecule Conductance of Staffanes
+Ashley E. Pimentel+, Lan D. Pham+, Veronica Carta, and Timothy A. Su*
+This manuscript is dedicated to the memory of Josef Michl.
+
+ Introduction
+ A",命中分子电导/单分子输运特征，进入数据提取。
+hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,11,related,201.5,single-molecule junction; break-junction; molecular junction; molecular electronics; conductance histogram / peak; molecular wire / SAM transport; anchoring group; conductance quantum (G0); quantum interference,,1,"doi.org/10.1002/hlca.202400155 RESEARCH ARTICLE
+
+ Single Molecule Conductance of Anthraquinone-Based Molecular
+ Wire: Effect of the Anchoring Group
+ František Vavrek,a Jindřich Gasior,a Jakub Šebera,a Michal Valášek,b Gábor Mészáros,c an",命中分子电导/单分子输运特征，进入数据提取。
 jacs2007_ja0715804,jacs2007_ja0715804.pdf,10.1021/ja0715804,Single-Molecule Junction Conductance through Diaminoacenes,J. Am. Chem. Soc.,2007,2,related,41.0,single-molecule junction; conductance quantum (G0); molecular junction; molecular electronics; conductance histogram / peak; anchoring group; molecular wire / SAM transport,,1,"Single-Molecule Junction Conductance through Diaminoacenes
  Jordan R. Quinn, Frank W. Foss Jr., Latha Venkataraman*, Mark S. Hybertsen, and Ronald Breslow*
  Department of Chemistry, De",命中分子电导/单分子输运特征，进入数据提取。

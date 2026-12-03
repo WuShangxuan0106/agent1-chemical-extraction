@@ -98,6 +98,58 @@ class CandidateTests(unittest.TestCase):
                 self.assertEqual(item.needs_review, 1)
 
 
+    def test_superscript_minus_exponent(self):
+        # Some PDFs emit U+207B (superscript minus) inside exponents such as 10⁻⁴.
+        pages = [
+            "The single-molecule plateau sits at ~10\u207b4.02 G0 and shifts to ~10\u207b5.8 G0."
+        ]
+        candidates = find_candidates(pages, self.METADATA)
+        values = [float(item.conductance_G0) for item in candidates if item.conductance_G0]
+        self.assertTrue(any(math.isclose(v, 10 ** -4.02, rel_tol=1e-5) for v in values))
+        self.assertTrue(any(math.isclose(v, 10 ** -5.8, rel_tol=1e-5) for v in values))
+        # The exponent must never leak out as a standalone positive value (4.02, 5.8).
+        self.assertFalse(any(math.isclose(v, 4.02, rel_tol=1e-9) for v in values))
+        self.assertFalse(any(math.isclose(v, 5.8, rel_tol=1e-9) for v in values))
+
+    def test_spaced_exponent_recovers_lost_minus(self):
+        # Wiley PDFs drop the exponent's minus from the text layer, leaving a gap
+        # such as "8.17×10 4 G0" for what is really 8.17×10⁻⁴ G0.
+        pages = [
+            "The simplest staffane 1 (8.17\u00d710 4 G0, Figure 1d) is five-times lower "
+            "than the trendline would predict (4.42\u00d710 3 G0, Figure 1f)."
+        ]
+        candidates = find_candidates(pages, self.METADATA)
+        values = [float(item.conductance_G0) for item in candidates if item.conductance_G0]
+        self.assertTrue(any(math.isclose(v, 8.17e-4, rel_tol=1e-6) for v in values))
+        self.assertTrue(any(math.isclose(v, 4.42e-3, rel_tol=1e-6) for v in values))
+        # No impossible >1 G0 value should survive.
+        self.assertFalse(any(v > 1.0 for v in values))
+
+    def test_picosiemens_unit(self):
+        pages = [
+            "Molecular junctions displayed two configurations with conductance "
+            "values of 4.9 nS and 20 pS, respectively."
+        ]
+        candidates = find_candidates(pages, self.METADATA)
+        values = [float(item.conductance_G0) for item in candidates if item.conductance_G0]
+        self.assertTrue(
+            any(math.isclose(v, (20 / 1e12) / G0_MICROSIEMENS, rel_tol=1e-5) for v in values)
+        )
+
+    def test_conductance_quantum_constant_is_not_a_candidate(self):
+        pages = ["G0 is the quantum conductance, which equals 77.5 \u00b5S."]
+        candidates = find_candidates(pages, self.METADATA)
+        self.assertEqual(candidates, [])
+
+    def test_figure_axis_log_label_is_not_a_candidate(self):
+        pages = [
+            "Figure 3. Experimental 1D logarithmic conductance histogram "
+            "(counts vs log(G/G0) = 7.0)."
+        ]
+        candidates = find_candidates(pages, self.METADATA)
+        self.assertEqual(candidates, [])
+
+
 class ExcelSanitizeTests(unittest.TestCase):
     def test_strips_control_characters(self):
         self.assertEqual(sanitize_for_excel("a\x00b\x0cc"), "a b c")

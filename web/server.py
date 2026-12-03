@@ -692,6 +692,11 @@ def collect_pdf_sources(doi: str) -> tuple[dict[str, str], list[dict[str, str]]]
         add_url(f"https://www.biorxiv.org/content/{doi}v1.full.pdf", "bioRxiv")
         add_url(f"https://www.medrxiv.org/content/{doi}v1.full.pdf", "medRxiv")
 
+    # 出版社直链特判：开放获取时，这些 pdfdirect 链接通常比聚合商的
+    # pdf_url 更稳定（聚合商链接常被出版社 403 拦截）。失败会被忽略并继续。
+    if doi.lower().startswith("10.1002/"):
+        add_url(f"https://onlinelibrary.wiley.com/doi/pdfdirect/{doi}", "Wiley 直链")
+
     # 1) OpenAlex：元数据 + 开放获取 PDF。
     try:
         openalex = openalex_lookup(doi)
@@ -889,8 +894,8 @@ def fetch_doi_pdf(raw_doi: str) -> dict[str, object]:
             "file_name": path.name,
             "doi": doi,
             "title": title,
-            "journal": journal,
-            "year": year,
+            "journal": meta.get("journal", ""),
+            "year": meta.get("year", ""),
             "authors": "",
             "access_date": date.today().isoformat(),
             "source_url": used_source,

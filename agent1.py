@@ -261,7 +261,13 @@ class MoleculeRow:
 
 # Characters used for a leading minus sign in exponent notation: - (U+002D),
 # U+2212 minus, U+2013 en-dash, U+2014 em-dash.
-SIGN = r"[+\-−–—]"
+SIGN = r"[+\-−–—⁻]"
+# Superscript characters that PDF text layers sometimes emit instead of a caret.
+# They almost always sit inside an exponent such as 10⁻⁴, so we fold them down to
+# their ASCII equivalents before running the number patterns. Only the sign glyphs
+# are folded: turning superscript digits into plain digits would wrongly merge them
+# with the base (10² would become 102).
+SUPERSCRIPT_TRANSLATION = str.maketrans({"⁻": "-", "⁺": "+"})
 # Optional "± error" tail that sometimes sits between a value and its unit.
 ERR = r"(?:\s*(?:±|\+/-)\s*\d+(?:\.\d+)?\s*)?"
 UNIT_G0 = r"(?P<unit>G0|G_0|G&#8320;|G₀)"
@@ -272,18 +278,18 @@ SCI_G0_RE = re.compile(
     re.IGNORECASE,
 )
 POWER_G0_RE = re.compile(
-    r"(?<![\d.])10(?:\^|\*\*)?\{?\s*(?P<exponent>" + SIGN + r"?\d+(?:\.\d+)?)\s*\}?\s*"
+    r"(?<![\d.xX×*])10(?:\^|\*\*)?\{?\s*(?P<exponent>" + SIGN + r"?\d+(?:\.\d+)?)\s*\}?\s*"
     + ERR + UNIT_G0,
     re.IGNORECASE,
 )
 DIRECT_G0_RE = re.compile(
-    r"(?<![A-Za-z0-9.\-−–—±])(?P<value>\d+(?:\.\d+)?)[ \t]*"
+    r"(?<![A-Za-z0-9.\-−–—±⁻])(?P<value>\d+(?:\.\d+)?)[ \t]*"
     r"(?P<unit>G0|G_0|G&#8320;|G₀)(?=$|[^A-Za-z0-9])",
     re.IGNORECASE,
 )
 SIEMENS_RE = re.compile(
-    r"(?<![A-Za-z0-9.\-−–—±])(?P<value>\d+(?:\.\d+)?)[ \t]*"
-    r"(?P<unit>nS|µS|μS|uS|mS|S)(?=$|[^A-Za-z0-9])",
+    r"(?<![A-Za-z0-9.\-−–—±⁻])(?P<value>\d+(?:\.\d+)?)[ \t]*"
+    r"(?P<unit>pS|nS|µS|μS|uS|mS|S)(?=$|[^A-Za-z0-9])",
 )
 LOG_G0_RE = re.compile(
     r"log(?:10)?\s*\(?\s*(?:G|conductance)\s*/\s*(?:G0|G_0|G&#8320;|G₀)\s*\)?"
@@ -587,6 +593,7 @@ def find_pdftotext() -> str | None:
 
 def clean_text(value: str) -> str:
     value = value.replace("\x00", " ")
+    value = value.translate(SUPERSCRIPT_TRANSLATION)
     value = value.replace("\r\n", "\n").replace("\r", "\n")
     value = re.sub(r"-\n(?=[a-z])", "", value)
     value = re.sub(r"[ \t]+", " ", value)
@@ -920,7 +927,13 @@ def format_number(value: float) -> str:
 
 def to_float(text: str) -> float:
     """Parse a number, tolerating unicode minus/en-dash signs and a leading plus."""
-    normalized = text.strip().replace("−", "-").replace("–", "-").replace("—", "-")
+    normalized = (
+        text.strip()
+        .replace("−", "-")
+        .replace("–", "-")
+        .replace("—", "-")
+        .replace("⁻", "-")
+    )
     if normalized.startswith("+"):
         normalized = normalized[1:]
     return float(normalized)
@@ -930,6 +943,8 @@ def convert_to_g0(value: float, unit: str) -> float | None:
     unit_key = unit.replace("&#8320;", "₀").strip()
     if unit_key in {"G0", "G_0", "G₀"}:
         return value
+    if unit_key.lower() == "ps":
+        return (value / 1_000_000_000_000.0) / G0_MICROSIEMENS
     if unit_key.lower() == "ns":
         return (value / 1000.0) / G0_MICROSIEMENS
     if unit_key.lower() in {"µs", "μs", "us"}:
@@ -963,6 +978,7 @@ def make_candidate(
     reported_unit: str,
     conductance_g0: float | None,
     match_kind: str,
+    review_note: str = "",
 ) -> Candidate:
     context = page_text[max(0, start - 320) : min(len(page_text), end + 320)]
     context = clean_text(context)
@@ -983,6 +999,8 @@ def make_candidate(
     needs_review = (
         1 if confidence < 0.86 or not molecule_label or not physically_reasonable else 0
     )
+    if review_note:
+        needs_review = 1
     log_value = ""
     if conductance_g0 is not None and conductance_g0 > 0:
         log_value = format_number(math.log10(conductance_g0))
@@ -1013,6 +1031,7 @@ def make_candidate(
         evidence_quote=context,
         confidence=round(confidence, 2),
         needs_review=needs_review,
+        review_notes=review_note,
     )
 
 
@@ -1029,6 +1048,15 @@ def find_candidates(
             mantissa = float(match.group("mantissa"))
             exponent = to_float(match.group("exponent"))
             value = mantissa * (10 ** exponent)
+            raw = match.group(0)
+            note = ""
+            # Some PDFs (e.g. Wiley) drop the exponent's minus glyph from the text
+            # layer, leaving "8.17×10 4 G0" for what is really 8.17×10⁻⁴ G0. A
+            # single-molecule conductance can never exceed 1 G0, so a lone positive
+            # exponent that produces >1 G0 is almost certainly a lost minus sign.
+            if value > 1.0 and exponent > 0 and re.search(r"10\s", raw):
+                value = mantissa * (10 ** (-exponent))
+                note = "PDF 文本层疑似丢失指数负号；已按负指数重算，请核对原文。"
             candidates.append(
                 make_candidate(
                     metadata,
@@ -1038,15 +1066,21 @@ def find_candidates(
                     page_text,
                     match.start(),
                     match.end(),
-                    match.group(0),
+                    raw,
                     match.group("unit"),
                     value,
                     "scientific_g0",
+                    note,
                 )
             )
         for match in POWER_G0_RE.finditer(page_text):
             exponent = to_float(match.group("exponent"))
             value = 10 ** exponent
+            raw = match.group(0)
+            note = ""
+            if value > 1.0 and exponent > 0 and re.search(r"10\s", raw):
+                value = 10 ** (-exponent)
+                note = "PDF 文本层疑似丢失指数负号；已按负指数重算，请核对原文。"
             candidates.append(
                 make_candidate(
                     metadata,
@@ -1056,13 +1090,18 @@ def find_candidates(
                     page_text,
                     match.start(),
                     match.end(),
-                    match.group(0),
+                    raw,
                     match.group("unit"),
                     value,
                     "power_g0",
+                    note,
                 )
             )
         for match in DIRECT_G0_RE.finditer(page_text):
+            # Skip a value that is really the exponent of a preceding "10" (e.g. the
+            # "4" in a spaced "10 4 G0"); it is handled by the power/scientific rules.
+            if re.search(r"10\s*$", page_text[: match.start()]):
+                continue
             value = float(match.group("value"))
             candidates.append(
                 make_candidate(
@@ -1082,6 +1121,10 @@ def find_candidates(
         for match in SIEMENS_RE.finditer(page_text):
             value = float(match.group("value"))
             unit = match.group("unit")
+            unit_key = unit.lower()
+            # "G0 = 77.48 µS" is the conductance-quantum constant, not a molecule.
+            if unit_key in {"µs", "μs", "us"} and abs(value - G0_MICROSIEMENS) < 0.5:
+                continue
             candidates.append(
                 make_candidate(
                     metadata,
@@ -1099,6 +1142,15 @@ def find_candidates(
             )
         for match in LOG_G0_RE.finditer(page_text):
             log_value = to_float(match.group("value"))
+            ctx = clean_text(page_text[max(0, match.start() - 320) : match.end() + 320])
+            note = ""
+            # A real log10(G/G0) for a single molecule is negative. A non-negative
+            # value inside a figure caption or axis label (e.g. "log(G/G0) = 7.0"
+            # next to "Figure 3 ... counts vs log(G/G0)") is not data: drop it.
+            if log_value >= 0:
+                if re.search(r"figure|fig\.|table|counts|axis|histogram|distribution", ctx, re.I):
+                    continue
+                note = "log10(G/G0) 为正，物理上不合理（G > G0），疑似说明文字，请核对原文。"
             value = 10 ** log_value
             candidates.append(
                 make_candidate(
@@ -1113,10 +1165,17 @@ def find_candidates(
                     "log10(G/G0)",
                     value,
                     "log_g0",
+                    note,
                 )
             )
         for match in LOG_G0_REVERSED_RE.finditer(page_text):
             log_value = to_float(match.group("value"))
+            ctx = clean_text(page_text[max(0, match.start() - 320) : match.end() + 320])
+            note = ""
+            if log_value >= 0:
+                if re.search(r"figure|fig\.|table|counts|axis|histogram|distribution", ctx, re.I):
+                    continue
+                note = "log10(G/G0) 为正，物理上不合理（G > G0），疑似说明文字，请核对原文。"
             value = 10 ** log_value
             candidates.append(
                 make_candidate(
@@ -1131,6 +1190,7 @@ def find_candidates(
                     "log10(G/G0)",
                     value,
                     "log_g0",
+                    note,
                 )
             )
         for match in COND_UNIT_RE.finditer(page_text):

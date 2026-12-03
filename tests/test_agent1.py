@@ -32,6 +32,7 @@ class ConversionTests(unittest.TestCase):
         self.assertAlmostEqual(convert_to_g0(1.0, "G0"), 1.0)
         self.assertAlmostEqual(convert_to_g0(G0_MICROSIEMENS, "µS"), 1.0)
         self.assertAlmostEqual(convert_to_g0(0.1, "nS"), (0.1 / 1000.0) / G0_MICROSIEMENS)
+        self.assertAlmostEqual(convert_to_g0(20.0, "pS"), (20.0 / 1e6) / G0_MICROSIEMENS)
         self.assertAlmostEqual(convert_to_g0(1.0, "mS"), 1000.0 / G0_MICROSIEMENS)
 
 
@@ -133,7 +134,7 @@ class CandidateTests(unittest.TestCase):
         candidates = find_candidates(pages, self.METADATA)
         values = [float(item.conductance_G0) for item in candidates if item.conductance_G0]
         self.assertTrue(
-            any(math.isclose(v, (20 / 1e12) / G0_MICROSIEMENS, rel_tol=1e-5) for v in values)
+            any(math.isclose(v, (20 / 1e6) / G0_MICROSIEMENS, rel_tol=1e-5) for v in values)
         )
 
     def test_conductance_quantum_constant_is_not_a_candidate(self):

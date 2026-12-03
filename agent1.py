@@ -944,7 +944,8 @@ def convert_to_g0(value: float, unit: str) -> float | None:
     if unit_key in {"G0", "G_0", "G₀"}:
         return value
     if unit_key.lower() == "ps":
-        return (value / 1_000_000_000_000.0) / G0_MICROSIEMENS
+        # 1 pS = 1e-6 uS; G0_MICROSIEMENS is G0 expressed in microsiemens.
+        return (value / 1_000_000.0) / G0_MICROSIEMENS
     if unit_key.lower() == "ns":
         return (value / 1000.0) / G0_MICROSIEMENS
     if unit_key.lower() in {"µs", "μs", "us"}:

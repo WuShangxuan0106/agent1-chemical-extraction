@@ -1,0 +1,11 @@
+﻿paper_id,file_name,pages,candidate_rows,status,notes
+anie2018_anie201807257,anie2018_anie201807257.pdf,7,0,no_numeric_candidate_in_text,"no numeric conductance value detected in text; check figures, tables, or Supporting Information"
+anie2020_anie201913344,anie2020_anie201913344.pdf,8,34,ok,candidate rows extracted from text
+jacs2007_ja0715804,jacs2007_ja0715804.pdf,2,0,no_numeric_candidate_in_text,"no numeric conductance value detected in text; check figures, tables, or Supporting Information"
+jacs2012_ja307407e,jacs2012_ja307407e.pdf,11,4,ok,candidate rows extracted from text
+jacs2016_jacs5b11559,jacs2016_jacs5b11559.pdf,19,11,ok,candidate rows extracted from text
+jacs2017_jacs7b03393,jacs2017_jacs7b03393.pdf,11,18,ok,candidate rows extracted from text
+jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,27,16,ok,candidate rows extracted from text
+natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10,12,ok,candidate rows extracted from text
+natmater2019_s41563,natmater2019_s41563.pdf,20,14,ok,candidate rows extracted from text
+natnano2009_nnano10,natnano2009_nnano10.pdf,19,24,ok,candidate rows extracted from text

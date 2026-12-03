@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Papers and derived full text (copyrighted; fetch your own)
+papers/*.pdf
+papers/*.txt
+work/*
+
+# Generated artifacts and local overrides
+outputs/*.xlsx
+outputs/molecule_label_overrides.json
+outputs/candidate_review_overrides.json
+
+# Keep empty folders
+!work/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

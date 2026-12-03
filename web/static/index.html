@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent 1.0 · 论文数据提取台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f7a63'/%3E%3Cpath d='M13 7h6v4l4.6 9.2A3 3 0 0 1 20.9 25H11a3 3 0 0 1-2.7-4.8L13 11z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="brand">
+        <span class="brand-mark"><i data-lucide="flask-conical" aria-hidden="true"></i></span>
+        <span class="brand-text">
+          <strong>Agent 1.0</strong>
+          <span class="brand-sub">化学论文实验数据提取台</span>
+        </span>
+      </div>
+      <div class="appbar-actions">
+        <span class="status-pill" id="status-pill">
+          <i data-lucide="circle-dashed" aria-hidden="true"></i>
+          <span id="status-text">待运行</span>
+        </span>
+        <button class="btn btn-primary" id="run-btn" type="button">
+          <i data-lucide="play" aria-hidden="true"></i>
+          开始自动阅读
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="文献库">
+        <div class="sidebar-head">
+          <h2>文献库</h2>
+          <span class="muted" id="paper-count">—</span>
+        </div>
+        <p class="sidebar-path" id="papers-root" title="">读取目录加载中…</p>
+        <div class="add-paper">
+          <div class="add-row">
+            <button class="btn btn-ghost" id="upload-btn" type="button">
+              <i data-lucide="upload" aria-hidden="true"></i> 上传 PDF
+            </button>
+            <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden />
+          </div>
+          <div class="doi-row">
+            <input
+              type="text"
+              id="doi-input"
+              placeholder="输入 DOI，如 10.1021/ja0715804"
+              aria-label="DOI"
+              spellcheck="false"
+            />
+            <button
+              class="btn btn-primary icon-btn"
+              id="doi-btn"
+              type="button"
+              title="按 DOI 获取开放获取原文"
+              aria-label="按 DOI 获取原文"
+            >
+              <i data-lucide="download" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="add-status" id="add-status" hidden></p>
+        </div>
+        <ul class="paper-list" id="paper-list"></ul>
+      </aside>
+
+      <section class="workspace">
+        <div class="tabs" role="tablist" aria-label="视图">
+          <button class="tab is-active" id="tab-read" type="button" role="tab" aria-selected="true" aria-controls="panel-read">
+            <i data-lucide="scan-line" aria-hidden="true"></i> 自动阅读
+          </button>
+          <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="panel-data">
+            <i data-lucide="table" aria-hidden="true"></i> 实验数据
+          </button>
+          <button class="tab" id="tab-molecules" type="button" role="tab" aria-selected="false" aria-controls="panel-molecules">
+            <i data-lucide="sigma" aria-hidden="true"></i> 分子汇总
+          </button>
+          <button class="tab" id="tab-source" type="button" role="tab" aria-selected="false" aria-controls="panel-source">
+            <i data-lucide="file-text" aria-hidden="true"></i> 原文
+          </button>
+        </div>
+
+        <section class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-label">已读论文</span>
+              <span class="metric-value tabular-nums" id="m-papers">0 / 0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">已读页数</span>
+              <span class="metric-value tabular-nums" id="m-pages">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">提取数据</span>
+              <span class="metric-value tabular-nums" id="m-hits">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">待人工复核</span>
+              <span class="metric-value tabular-nums" id="m-review">0</span>
+            </div>
+          </div>
+          <div class="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <ol class="reading-feed" id="reading-feed">
+            <li class="empty-hint">
+              点击右上角<strong>开始自动阅读</strong>，智能体会逐页打开 papers/ 里的论文，识别其中的实验数据。
+            </li>
+          </ol>
+        </section>
+
+        <section class="panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+          <div class="toolbar">
+            <label class="field">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input type="search" id="data-search" placeholder="搜分子、数值、期刊…" aria-label="搜索提取结果" />
+            </label>
+            <label class="form-check">
+              <input type="checkbox" id="only-review" />
+              <span>只看待复核</span>
+            </label>
+            <div class="toolbar-actions">
+              <a class="btn btn-ghost" id="dl-csv" href="/api/download?which=csv" download>
+                <i data-lucide="download" aria-hidden="true"></i> CSV
+              </a>
+              <a class="btn btn-ghost" id="dl-relevance" href="/api/download?which=relevance" download>
+                <i data-lucide="list-checks" aria-hidden="true"></i> 相关性
+              </a>
+              <a class="btn btn-ghost" id="dl-xlsx" href="/api/download?which=xlsx" download>
+                <i data-lucide="file-spreadsheet" aria-hidden="true"></i> Excel
+              </a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">论文</th>
+                  <th scope="col">页</th>
+                  <th scope="col">分子</th>
+                  <th scope="col">原文数值</th>
+                  <th scope="col">G/G₀</th>
+                  <th scope="col">识别规则</th>
+                  <th scope="col">复核</th>
+                </tr>
+              </thead>
+              <tbody id="data-body">
+                <tr><td colspan="7" class="empty-hint">还没有数据，先运行一次自动阅读。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-molecules" role="tabpanel" aria-labelledby="tab-molecules" hidden>
+          <div class="relevance-block">
+            <div class="relevance-head">
+              <h3><i data-lucide="list-checks" aria-hidden="true"></i> 论文相关性判定</h3>
+              <span class="muted" id="rel-count">—</span>
+            </div>
+            <ul class="rel-list" id="rel-list">
+              <li class="empty-hint">运行后这里显示每篇论文是否与分子电导相关。</li>
+            </ul>
+          </div>
+          <div class="toolbar">
+            <label class="field">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input type="search" id="mol-search" placeholder="搜分子、论文、数值…" aria-label="搜索分子汇总" />
+            </label>
+            <label class="form-check">
+              <input type="checkbox" id="mol-only-review" />
+              <span>只看待复核</span>
+            </label>
+            <div class="toolbar-actions">
+              <a class="btn btn-ghost" id="dl-molecules" href="/api/download?which=molecules" download>
+                <i data-lucide="download" aria-hidden="true"></i> 分子汇总 CSV
+              </a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">论文</th>
+                  <th scope="col">分子</th>
+                  <th scope="col">代表 G/G₀</th>
+                  <th scope="col">原文数值</th>
+                  <th scope="col">测量数</th>
+                  <th scope="col">不同值</th>
+                  <th scope="col">复核</th>
+                </tr>
+              </thead>
+              <tbody id="molecule-body">
+                <tr><td colspan="7" class="empty-hint">还没有数据，先运行一次自动阅读。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source" hidden>
+          <div class="source-head">
+            <div>
+              <h3 id="source-title">未选择论文</h3>
+              <p class="muted" id="source-meta">在左侧文献库里点一篇论文</p>
+            </div>
+            <div class="pager" id="source-pager" hidden>
+              <button class="btn btn-ghost" id="page-prev" type="button" aria-label="上一页">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+              </button>
+              <span class="tabular-nums" id="page-label">1 / 1</span>
+              <button class="btn btn-ghost" id="page-next" type="button" aria-label="下一页">
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="source-body">
+            <pre class="page-text" id="page-text">选择左侧论文后，这里显示智能体读到的该页正文。</pre>
+            <div class="page-preview" id="page-preview">
+              <div class="thumb-placeholder">页面预览</div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-label="证据详情">
+      <div class="drawer-head">
+        <h3>原文证据</h3>
+        <button class="btn btn-ghost" id="drawer-close" type="button" aria-label="关闭">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <blockquote class="evidence" id="drawer-evidence"></blockquote>
+        <dl class="facts" id="drawer-facts"></dl>
+        <div class="page-preview" id="drawer-image">
+          <div class="thumb-placeholder">页面预览</div>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <script src="/static/vendor/lucide.min.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,258 +1,304 @@
-﻿row_id,paper_id,file_name,doi,title,journal,year,molecule_label,molecule_name,n_measurements,n_distinct_values,conductance_G0,log10_G_G0,conductance_as_reported,reported_unit,all_values_G0,measurement_method,electrode,anchor_group,page,evidence_quote,confidence,needs_review,review_notes
-10.1038_s41467-023-39198-7#0,10.1038_s41467-023-39198-7,10.1038_s41467-023-39198-7.pdf,10.1038/s41467-023-39198-7,Voltage-driven control of single-molecule keto-enol equilibrium in a two-terminal junction system,Nature Communications,2023,,,13,8,0.001,-3,10−3 G0,G0,3.162278e-06; 1.000000e-05; 2.238721e-05; 2.511886e-05; 8.709636e-04; 0.001; 0.001513561248; 0.001584893192,MCBJ,Au,,2,"olled G0 (G0 is the quantum conductance, which equals 77.5 μS)25. After
-break junction technique (MCBJ) based on a microfabrication chip increasing the bias to a moderate 0.6 V, we observe another plateau with
-to construct robust single-molecule devices with a ﬁxed molecular a higher conductance value between 10−2 and 10−3 G0 (red traces).
-
- a c keto form d enol form
- σ bridge π bridge
- insulated conductive
-
- bias
- Au Au
- transition
- state − e−
- + e−
- charge
- b injection molecular
- G G
- bridge
- anchor
- − e−
- −
- enol + e keto
- keto I II enol
-
-Fig. 1 | Schematic diagram of a nanoscale device based on single-molecule tautomerization-based nan",0.9,1,同一分子出现 8 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-10.1038_s41467-026-73177-y#0,10.1038_s41467-026-73177-y,10.1038_s41467-026-73177-y.pdf,10.1038/s41467-026-73177-y,Single-molecule electrical characterization of photoinduced aggregation evolution,Nature Communications,2026,,,9,4,0.003630780548,-2.44,10-2.44 G0,G0,1.584893e-06; 2.041738e-05; 9.549926e-05; 0.003630780548,,Au,thiol,13,"ance peak
-
-observed at G0 corresponds to a direct Au–Au point contact, where G0 = 2e2 ⁄h ≈ 77.5 μS45.
- S
- ES
- We first measured the single-molecule conductance of HTB-2Py at a concentration of 0.1
- PR
-mM in the dark. As shown in Fig. 4a, two distinct conductance plateaus were observed,
-
-corresponding to a HC state at ~10-2.44 G0 and a LC state at ~10-4.02 G0. After accounting for a
- IN
-snap-back distance of ~0.5 nm46,47, the junction lengths agree well with the ground-state DFT-
- LE
-optimized structures of HTB-2Py (Supplementary Fig. 13). To determine the origin of the HC
- C
- TI
-state, control experiments were performed using structurally rel",0.9,1,同一分子出现 4 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-10.1038_s41467-026-73177-y#1,10.1038_s41467-026-73177-y,10.1038_s41467-026-73177-y.pdf,10.1038/s41467-026-73177-y,Single-molecule electrical characterization of photoinduced aggregation evolution,Nature Communications,2026,PTP,,2,2,9.549926e-05,-4.02,10-4.02 G0,G0,9.549926e-05; 0.003630780548,,Au,thiol,13,"esponds to a direct Au–Au point contact, where G0 = 2e2 ⁄h ≈ 77.5 μS45.
- S
- ES
- We first measured the single-molecule conductance of HTB-2Py at a concentration of 0.1
- PR
-mM in the dark. As shown in Fig. 4a, two distinct conductance plateaus were observed,
-
-corresponding to a HC state at ~10-2.44 G0 and a LC state at ~10-4.02 G0. After accounting for a
- IN
-snap-back distance of ~0.5 nm46,47, the junction lengths agree well with the ground-state DFT-
- LE
-optimized structures of HTB-2Py (Supplementary Fig. 13). To determine the origin of the HC
- C
- TI
-state, control experiments were performed using structurally related compounds PTP and HTB
-
- R",0.94,1,同一分子出现 2 个不同数值，需核对
-anie2020_anie201913344#0,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,,,22,17,0.006309573445,-2.2,10−2.2 G0,G0,1.000000e-05; 2.511886e-05; 3.801894e-05; 4.570882e-05; 4.897788e-05; 8.912509e-05; 9.549926e-05; 1.000000e-04; 1.230269e-04; 1.288250e-04; 1.659587e-04; 3.715352e-04; 0.001584893192; 0.006309573445; 0.00660693448; 0.5011872336; 1,,,thiol,3,"f single-stacking junctions base on S-T1 is much lower than that
-together. To explore the correlation of the H and L states of corresponding single-molecule, as reported before in an OPEs
-statistically, 2D cross-correlation analysis[9] is constructed (Figure sysem.[5a]
-S5A). A negatively correlated region centered at [10−2.2 G0, 10−4.0
-G0] and [10−4.0 G0, 10−2.2 G0] is found for S-T1, indicating the two
-conductance states appear competitively in most cases (details in
-Supporting Information section 2). Then, one-dimensional (1D)
-conductance histogram was generated to determine the most
-likely conductance. As shown in Figure 1B, two evident
-c",0.9,1,同一分子出现 17 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-anie2020_anie201913344#1,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T2,,1,1,1.000000e-04,-4,10–4.0 G0,G0,1.000000e-04,,,thiol,4,"culated molecular lengths (see
-Figures S3A,B and Table S1). In addition, flicker noise analysis
-shows that the noise power scales as G2.0 for S-T2 and as G1.6 for
-S-T3 (Figures S3C,D), which are indicative of the through-space
-coupling through S-T2 or S-T3 dimers. Accordingly, we attribute
-the conductance peaks around 10–4.0 G0 to single-stacking
-junctions of S-T2 and S-T3. The absence of single-molecule
-junctions is possibly caused by the weak competitiveness
-compared with single-stacking junctions as the molecular
- Figure 2. Investigation of intermolecular charge transport of thiophene
-conjugation length increase since the absence of singl",0.94,0,
-anie2020_anie201913344#2,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T1,,11,8,9.549926e-05,-4.02,10–4.02±0.11 G0,G0,8.511380e-05; 8.912509e-05; 9.549926e-05; 9.772372e-05; 1.071519e-04; 1.230269e-04; 0.008128305162; 0.00977237221,,,thiol,4,"stacking junctions as the molecular
- Figure 2. Investigation of intermolecular charge transport of thiophene
-conjugation length increase since the absence of single-molecule derivatives. (A) Molecular structures and 1D conductance histograms of
-junctions and single-stacking junctions are competitive as molecules S-T1 (10–4.02±0.11 G0), S-T2 (10–4.05±0.04 G0) and S-T3 (10–3.91±0.03 G0)
-discussed above. Then, the effects of substituent and different at 0.1 mM. (B) Molecular structures and corresponding 1D conductance
- histograms of S-T1-Cl (10−4.01±0.09 G0 and 10−2.01±0.03 G0), S-T1-Br (10−4.07±0.02 G0
-conjugation pattern on intermolecular charge tr",0.94,1,同一分子出现 8 个不同数值，需核对
-anie2024_anie202415978#0,anie2024_anie202415978,anie2024_anie202415978.pdf,10.1002/anie.202415978,Single‐Molecule Conductance of Staffanes,Angewandte Chemie International Edition,2024,,,3,3,0.001,-3,10 3 G0,G0,8.170000e-04; 0.001; 0.00442,STM-BJ,,thiol,3,"urs from the non-equivalent dihedral lations.
-rotations in the C S bonds that connect the staffane to the First, we find that for 2–5, [n]staffane backbones
-electrodes, which we will explore later in this manuscript. (βstaffane = 0.84 � 0.02 n 1) carry a shallower conductance
-We also find a molecular peak feature near 10 3 G0 at short decay than linear alkane backbones (βalkane = 0.96 �
-displacements in some alkanes (Figure S4, S6) that has also 0.03 n 1)[36–38] on a per-atom basis. To contextualize this
-been observed in previous STM-BJ measurements of difference, we note that 5, which has 15 carbon atoms in its
-bis(thiomethyl)alkanes.[46]",0.9,1,同一分子出现 3 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-hlca2024_hlca202400155#0,hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,,,4,3,6.324139e-05,-4.198998577,4.9 nS,nS,2.581281e-13; 1.290641e-06; 6.324139e-05,,,,1,"ive anthraquinone center (switching element) containing either 4-pyridyl or pphenylene thioacetate anchoring groups. The experimental results were supported by quantum chemical charge
-transport calculations. Molecular junctions containing 4-pyridyl anchors displayed two stable configurations with
-conductance values of 4.9 nS and 20 pS, respectively. Molecules anchored via p-phenylene thioacetate groups
-led to one main junction configuration with conductance of 0.1 nS. Junctions employing 4-pyridyl anchoring
-groups had higher junction formation probability, which in combination with lower conductance makes them
-better candidates for switch",0.9,1,同一分子出现 3 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-hlca2024_hlca202400155#1,hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,AQ-1,,3,3,1.290641e-06,-5.889194657,0.1 nS,nS,2.581281e-13; 1.290641e-06; 6.324139e-05,,Au,pyridine,4,"correspondphenylene thioacetate functional group leads to AQ-2 ing theoretical MJ configuration (see Figure S8) indijunctions with predominantly one type of MJ config- cates that the contact between AQ-1 molecule and
-uration and the most probable conductance value the gold electrode is mainly via the interaction
-GL = 0.1 nS. In the case of 4-pyridyl anchors (AQ-1 between π electrons of the aromatic ring and the gold
-junctions) two configurations are possible with high atoms. The contribution of lone electron pairs of either
-conductance GH equal to 4.9 nS and low conductance the nitrogen of the 4-pyridine anchor or of the
-GL equal to 20 p",0.94,1,同一分子出现 3 个不同数值，需核对
-hlca2024_hlca202400155#2,hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,AQ-2,,5,3,6.324139e-05,-4.198998577,4.9 nS,nS,2.581281e-13; 1.290641e-06; 6.324139e-05,,,,5,"horing group. This represents an
- The difficulty connected with computing the MJ advantage. Such devices form AQ-1 junctions in two
-conductance of AQ-2 comes from the fact that more different configurations whose conductance differ by
-than one anchoring possibility can occur. Nevertheless, several orders of magnitude (4.9 nS and 20 pS).
-even though these calculations do not accurately However, the most stable configuration is the one
-reproduce the experimental conductance for MJ of with the conductance of 20 pS. Molecule AQ-2 on the
-AQ-2, they provide strong evidence that a direct other hand forms junctions in one prevailing configcontact",0.94,1,同一分子出现 3 个不同数值，需核对
-jacs2012_ja307407e#0,jacs2012_ja307407e,jacs2012_ja307407e.pdf,10.1021/ja307407e,Single-Molecule Electrochemical Gating in Ionic Liquids,J. Am. Chem. Soc.,2012,,,4,3,2.581281e-05,-4.588164661,2 nS,nS,6.453203e-06; 2.581281e-05; 77438.43967,,,thiol,6,"V (vs Fc/Fc+). range of electrochemical potentials studied are collected in
- Figure 9, which shows the molecular conductance vs the
- Every I(s) scan which contained a plateau was used in the electrochemical sample potential (vs Fc/Fc+). Conductance
-histogram analysis. Six examples of histograms recorded for maxima of ∼2 nS are observed for both redox transitions, while
-
-Figure 7. Conductance histograms of 6pTTF6 using sample potentials of (a) −0.43 V, (b) −0.33 V, (c) −0.08 V, (d) 0.04 V, (e) 0.12 V, and (f) 0.32
-V obtained using the I(s) method; Vbias = +0.6 V ; I0 = 20 nA ; 501, 503, 500, 501, 510, and 503 scans were analyzed, respect",0.9,1,同一分子出现 3 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-jacs2016_jacs5b11559#0,jacs2016_jacs5b11559,jacs2016_jacs5b11559.pdf,10.1021/jacs.5b11559,Site-Selection in Single-Molecule Junction for Highly Reproducible Molecular Electronics,J. Am. Chem. Soc.,2016,BDT,,2,2,0.01,-2,10-2 G0,G0,1.000000e-04; 0.01,MCBJ,Au,,5,"e I-V measurements exhibit a steep linear response
-
-characteristic of a metallic contact (Fig. 2a and c, I). Further bending of the MCBJ substrate
-
-leads to a sudden conductance drop, associated with the rupture of the Au junction (Fig. 2a, II).
-
-At this point, a conductance step is typically observed at approximately 10-2 G0. This value is in
-
-good agreement with the previously reported conductance values of a BDT single-molecule
-
-junction32, indicating the presence of a single BDT molecule suspended across the electrode
-
-nano-gap. Here, a marked enhancement of the SERS intensity and the nonlinear I-V response
-
-characteristic of molecular",0.94,1,同一分子出现 2 个不同数值，需核对
-jacs2016_jacs5b11559#1,jacs2016_jacs5b11559,jacs2016_jacs5b11559.pdf,10.1021/jacs.5b11559,Site-Selection in Single-Molecule Junction for Highly Reproducible Molecular Electronics,J. Am. Chem. Soc.,2016,,,9,6,1,0,1 G0,G0,1.000000e-04; 0.01; 0.02; 0.1; 1; 3,MCBJ,Au,,5,"observed for the unbroken Au contact (Fig. 2a, I). Conductance values of approximately 1 G0
-
-indicate the formation of an atomic Au contact33. At this stage, the SERS spectra features a
-
-number of weak background signals, and the I-V measurements exhibit a steep linear response
-
-characteristic of a metallic contact (Fig. 2a and c, I). Further bending of the MCBJ substrate
-
-leads to a sudden conductance drop,",0.9,1,同一分子出现 6 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-jacs2017_jacs7b03393#0,jacs2017_jacs7b03393,jacs2017_jacs7b03393.pdf,10.1021/jacs.7b03393,Stretching-Induced Conductance Variations as Fingerprints of Contact Configurations in Single-Molecule Junctions,J. Am. Chem. Soc.,2017,C6DT-Au,,1,1,1,0,1 G0,G0,1,,Au,thiol,2,"junction
- elongation. Conductance versus time (G - t) curves
-Single-molecule conductance measurements. displayed stepwise decrease in G during mechanical
-Displacement-dependent charge transport through Au- thinning of nanoscale Au junctions. Long plateaus were
-1,6-C6DT-Au junctions were explored at room found at near 1 G0 signifying formation of Au single-atom
-temperatures in vacuum by using micro-fabricated chains (G0=2e2/h is the conductance quantum where e and
-mechanically-controllable break junctions. Specifically, h are the electron charge and Planck’s constant,
-we first broke a junction in a toluene solution of C6DT of respective",0.94,0,
-jacs2017_jacs7b03393#1,jacs2017_jacs7b03393,jacs2017_jacs7b03393.pdf,10.1021/jacs.7b03393,Stretching-Induced Conductance Variations as Fingerprints of Contact Configurations in Single-Molecule Junctions,J. Am. Chem. Soc.,2017,,,16,8,6,0.7781512504,6 G0,G0,1.000000e-04; 3.400000e-04; 3.500000e-04; 4.700000e-04; 6.800000e-04; 7.000000e-04; 1; 6,,Au,thiol,2,"predefined values in
-comparable and their interplay can complicate the charge the course of contact opening and closing processes.34-35
-transport process throughout the molecular junctions.17, 27- Precisely, vd was set to 6 pm/s or 0.6 pm/s when G was
-28
- In this work, we instead employ the hexaneditholate lower than 6 G0.
-(C6DT) molecule where the hexane molecular core energy
-levels are much farther away from EF and thus the role of First-principles calculations. In the static junction
-Au-S contacts is maximized.27, 29 pulling simulations, we carried out density functional
- theory (DFT) calculations using the SeqQuest code
- We experim",0.9,1,同一分子出现 8 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-jacs2017_jacs7b03393#2,jacs2017_jacs7b03393,jacs2017_jacs7b03393.pdf,10.1021/jacs.7b03393,Stretching-Induced Conductance Variations as Fingerprints of Contact Configurations in Single-Molecule Junctions,J. Am. Chem. Soc.,2017,CN21-based,,1,1,0.001,-3,10-3 G0,G0,0.001,,Au,thiol,3,"erved
- in the experiment, CI, FL, CD, with specific contact
- Effects of mechanical straining on electron transport atomic structures: First, the CN2- or CN3-based junction
-through the C6DT junctions were evaluated by models (CN2-2, CN3-3, and CN2-3) show the CI mode.
-investigating the trace shape of plateaus at around 10-3 G0 Next, the CN1- or CN21-based junctions (CN1-1, CN21in the individual G–t curves acquired at vd = 0.6 pm/s 12, and CN2-1) can be associated with the FL mode.
-(Figure 1c) and 6 pm/s (Figure 1d). The single-molecule Finally, with the introduction of monoatomic Au chain
-conductance traces could be classified into three gr",0.94,0,
-jacs2021_jacs0c12664#0,jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,10.1021/jacs.0c12664,Single-Molecule Charge Transport through Positively Charged Electrostatic Anchors,J. Am. Chem. Soc.,2021,BIPY,,5,5,1.258925e-04,-3.9,10–3.9 G0,G0,1.258925e-04; 1.584893e-04; 5.011872e-04; 0.01; 1,,Au,,5,"o Au-Au point contacts and more peaks below 1 G0
-
-94 corresponding to molecular junctions. The 1D conductance histogram (Figure 2b) shows two
-
-95 distinct conductance peaks for single BIPY junctions, corresponding to the most frequently
-
-96 observed conductance values, namely, a low-conductance (LC) state centered at ~10–3.9 G0 and
-
-97 high-conductance (HC) state centered at ~10–3.3 G0. The LC/HC bistable conductance signatures
-
-98 can be attributed49,50 to the contact geometry change of the single-molecule junction during the
-
-99 elongation, i.e., the HC state of the molecule resides at an angle between the Au electrodes, while
-
-100 in the",0.94,1,同一分子出现 5 个不同数值，需核对
-jacs2021_jacs0c12664#1,jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,10.1021/jacs.0c12664,Single-Molecule Charge Transport through Positively Charged Electrostatic Anchors,J. Am. Chem. Soc.,2021,,,10,10,2.3,0.361727836,2.3 G0,G0,1.000000e-04; 0.001; 2.3; 4.22; 4.5; 5.1; 228; 4.465617e+06; 5.240001e+06; 5.653006e+06,,,,7,"127 Surprisingly, the HC peak (Figure 2j) of the radical — centered on ~10‒2.3 G0 — is similar in its
-
-128 magnitude to the HC value of the BIPY-Me2+ junction. The difference between the conductance
-
-129 signatures for the BIPY-Me2+ and BIPY-Me•+ junction is that the relative percentage of the HC
-
-130 state increases in BIPY-Me•+ junction significantly for the simple reason that the starting materi",0.9,1,同一分子出现 10 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-natcomm2017_ncomms15195#0,natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10.1038/ncomms15195,High conductance values in pi-folded molecular junctions,Nature Communications,2017,,,12,7,1,0,1 G0,G0,0.017; 0.168; 0.178; 0.195; 0.215; 1; 2,,,,1,"ﬁcient through-space
-charge transport channel across the interacting anthracene moieties. In fact, single-molecule
-conductance measurements carried out on this series of foldamers, using the scanning
-tunnelling microscopy-based break-junction technique, reveal exceptionally high conductance
-values in the order of 10  1 G0 and a low length decay constant of 0.02 Å  1 that exceed the
-values observed in molecular junctions that make use of through-space charge transport
-pathways.
-
-1 POLYMAT, University of the Basque Country UPV/EHU, Avenida de Tolosa 72, E-20018 Donostia-San Sebastian, Spain. 2 Department of Materials Science
-
-and Physic",0.9,1,同一分子出现 7 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-natmater2019_s41563#0,natmater2019_s41563,natmater2019_s41563.pdf,10.1038/s41563-018-0265-4,Anti-resonance features of destructive quantum interference in single-molecule thiophene junctions achieved by electrochemical gating,Nature Materials,2019,TP-SAc,,6,5,1.000000e-05,-5,10−5.0±0.03 G0,G0,7.943282e-06; 1.000000e-05; 1.584893e-04; 6.309573e-04; 0.001258925412,MCBJ,,,5,"of single-molecule junctions
-
-using MCBJ technique. For further analysis, hundreds to thousands of such conductance traces were
-
-used to construct the conductance histograms. Fig. 1b shows the 1D conductance histograms of 2,4-
-
-TP-SAc molecule measured at different potentials. A pronounced conductance peak located at
-
-10−5.0±0.03 G0 (conductance quantum, G0 = 2e2/h) was obtained for 2,4-TP-SAc at −0.6 V, and shifted
-
-for almost two orders of magnitude to 10−3.2±0.07 G0 at 1.3 V. To exclude the conductance differences
-
-from configurational change, we constructed the 2D conductance–displacement histograms of 2,4-
-
-TP-SAc at −0.6 V and 1.0 V, as sho",0.94,1,同一分子出现 5 个不同数值，需核对
-natmater2019_s41563#1,natmater2019_s41563,natmater2019_s41563.pdf,10.1038/s41563-018-0265-4,Anti-resonance features of destructive quantum interference in single-molecule thiophene junctions achieved by electrochemical gating,Nature Materials,2019,,,7,7,7.943282e-06,-5.1,10−5.1±0.02 G0,G0,1.000000e-06; 7.943282e-06; 1.000000e-05; 1.258925e-05; 3.981072e-05; 3.162278e-04; 6.309573e-04,,Au,,6,"als from
-
-−0.6 V to 1.3 V, which is limited by desorption of the molecules at lower potential and the Au oxidation
-
-at higher potential25 as shown in Fig. 1e (see Supplementary Fig. 2 for cyclic voltammetry
-
-measurements). When electrochemical gating was applied, the molecular conductance increases by
-
-~100 times from 10−5.1±0.02 G0 at −0.4 V to 10−3.2±0.07 G0 at 1.3 V without redox process. To further
-
+﻿row_id,paper_id,file_name,doi,title,journal,year,molecule_label,molecule_name,standard_name,configuration_or_state,condition_summary,condition_evidence,condition_binding,condition_ids,candidate_ids,structure_row_id,n_measurements,n_distinct_values,conductance_G0,log10_G_G0,conductance_as_reported,reported_unit,all_values_G0,measurement_method,electrode,anchor_group,concentration,bias_voltage,electrode_potential,sample_size,temperature,solvent,environment,light_exposure,series_resistor,pubchem_cid,smiles,inchi_key,structure_source,structure_image,page,evidence_quote,confidence,needs_review,review_notes
+10.1038_s41467-023-39198-7#0,10.1038_s41467-023-39198-7,10.1038_s41467-023-39198-7.pdf,10.1038/s41467-023-39198-7,Voltage-driven control of single-molecule keto-enol equilibrium in a two-terminal junction system,Nature Communications,2023,,,,,bias_voltage=0.1 V,"During the break junction process with a 0.1 V bias applied, once we
+observed conductance plateaus formed between 10-4 and 10-5 G0, we
+stopped the movement of the gold tip and scan",same_sentence,cond-6ec430b153a861a3; cond-c144b05514c7fcc6; cond-c915ba35faa83b44; cond-d1d00ba04d1a3bf0; cond-1750682039b4209b; cond-68c1aaeac85da510; cond-4ab4b3ed68b84483; cond-e7c70b139f53eee4; cond-2b6bbcae4bcdb569; cond-2ef39e3d044019b7; cond-9c802735302924d6; cond-23f274fd00d979fc; cond-90cb45b9d053d7a9; cond-1845d6be9a779276,6ec430b153a861a3; c144b05514c7fcc6; c915ba35faa83b44; d1d00ba04d1a3bf0; 1750682039b4209b; 68c1aaeac85da510; 4ab4b3ed68b84483; e7c70b139f53eee4; 2b6bbcae4bcdb569; 2ef39e3d044019b7; 9c802735302924d6; 23f274fd00d979fc; 90cb45b9d053d7a9; 1845d6be9a779276,10.1038_s41467-023-39198-7#S-c790e18ac8,14,8,1.000000e-05,-5,10-5 G0,G0,3.162278e-06; 1.000000e-05; 2.238721e-05; 2.511886e-05; 3.162278e-05; 0.001; 0.001513561248; 0.001584893192,,,,,0.1 V,,,,,,,,,,,unresolved,,7,"During the break junction process with a 0.1 V bias applied, once we
+observed conductance plateaus formed between 10-4 and 10-5 G0, we
+stopped the movement of the gold tip and scanned the bias between
+-1 and +1 V.",0.93,1,同一分子出现 8 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+10.1038_s41467-023-39198-7#1,10.1038_s41467-023-39198-7,10.1038_s41467-023-39198-7.pdf,10.1038/s41467-023-39198-7,Voltage-driven control of single-molecule keto-enol equilibrium in a two-terminal junction system,Nature Communications,2023,2-OMe,,,,bias_voltage=0.1 V,"To conﬁrm the nature of this transformation, the stabilized
+enol form 2, i.e., the methylated derivate 2-OMe (Fig. 2a), was synthesized and characterized at 0.1 V (Fig. 2d).",molecule_profile,cond-a2189f7567f5db3b,a2189f7567f5db3b,10.1038_s41467-023-39198-7#S-a2517279ed,1,1,8.709636e-04,-3.06,10-3.06 G0,G0,8.709636e-04,,,,,0.1 V,,,,,,,,,,,unresolved,,3,"The single conductance
+peak of 2-OMe is centered at 10-3.06 G0 (Fig. 2d).",0.6,1,代表值本身标记待复核
+10.1038_s41467-026-73177-y#0,10.1038_s41467-026-73177-y,10.1038_s41467-026-73177-y.pdf,10.1038/s41467-026-73177-y,Single-molecule electrical characterization of photoinduced aggregation evolution,Nature Communications,2026,,,,,,"Single-molecule conductance measurements
+Single-molecule conductance measurements were carried out using the X-tech STM-BJ instrument,
+and the data were analyzed using XMe open-source code, available at https://github.com/PilabXMU/XMe_DataAnalysis.",paper_methods,cond-e0d55aebd38ae0b3; cond-8747e8e56f0af484; cond-1f334b3b7fda6f4c; cond-5764ad246575f97b; cond-2925a9d5f5aefee4; cond-28d6ddf713f04e3f; cond-75d7c03bb9248f46; cond-6687338e454983e6; cond-339e971bdd388b6f; cond-6a38a59fbc0ecb51; cond-214c074a41016c5c,e0d55aebd38ae0b3; 8747e8e56f0af484; 1f334b3b7fda6f4c; 5764ad246575f97b; 2925a9d5f5aefee4; 28d6ddf713f04e3f; 75d7c03bb9248f46; 6687338e454983e6; 339e971bdd388b6f; 6a38a59fbc0ecb51; 214c074a41016c5c,10.1038_s41467-026-73177-y#S-2f1046b757,11,4,0.003630780548,-2.44,10-2.44 G0,G0,1.584893e-06; 2.041738e-05; 9.549926e-05; 0.003630780548,STM-BJ,Au,,,,,,,,,,,,,,unresolved,,13,"Both control molecules exhibited conductance values centered around
+10-2.44 G0 (Supplementary Figs.",0.9,1,同一分子出现 4 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+anie2020_anie201913344#0,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T1,,,,electrode=Au,"To investigate the charge
+transport through -stacked thiophene dimer, molecule S-T1 with
+only one -SMe terminal was employed to form a single-stacking
+junction via intermolecular interactions with each -SMe coupled to
+a gold electrode (Figure 1A).",molecule_profile+paper_methods,cond-f847f97d9a77aeec; cond-7f4d076262ccae7b; cond-a4462307920d29dc; cond-f9b02366b746f501; cond-c14e65c2f18c2ff2; cond-40ccbb70ba18ad65; cond-643dccfd02b83fa9; cond-1989d629f8c15f48; cond-dffb9e010af6ee21; cond-2aeb497865804985; cond-77ab3c1bf1740838,f847f97d9a77aeec; 7f4d076262ccae7b; a4462307920d29dc; f9b02366b746f501; c14e65c2f18c2ff2; 40ccbb70ba18ad65; 643dccfd02b83fa9; 1989d629f8c15f48; dffb9e010af6ee21; 2aeb497865804985; 77ab3c1bf1740838,anie2020_anie201913344#S-46248d01b1,11,7,1,0,1G0,G0,1.000000e-05; 9.549926e-05; 1.000000e-04; 0.001584893192; 0.006309573445; 0.5011872336; 1,MCBJ,Au,,,,,,,THF,solution,,,,,,unresolved,,3,"Unlike in direct tunneling traces obtained for the solvent, the
+conductance indicated by the red traces decreases to two welldefined molecular plateaus after the rupture of the last gold-gold
+atomic contact at 1G0 (G0 = 2e2/h),[8] suggesting the formation of
+two distinct molecular junctions for S-T1.",0.97,1,同一分子出现 7 个不同数值，需核对
+anie2020_anie201913344#1,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-6f550cb5e643527b; cond-caffeea15afba79c; cond-e27479a13f5c82f5; cond-93de7ea4da5829fd; cond-744d1652e37f53a7,6f550cb5e643527b; caffeea15afba79c; e27479a13f5c82f5; 93de7ea4da5829fd; 744d1652e37f53a7,anie2020_anie201913344#S-3db4624fc6,5,5,1.000000e-05,-5,10-5.0 G0,G0,1.000000e-05; 4.897788e-05; 9.549926e-05; 1.288250e-04; 0.00660693448,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,6,"During junction stretching,
+oscillations in conductance occur, as theoretically predicted[22]
+and measured[21] in previous works, and the conductance
+histograms (inset of Figure 5C) suggest that the calculated
+conductance of dimers is approximately 10-5.0 G0.",0.9,1,同一分子出现 5 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+anie2020_anie201913344#2,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T2,,,,concentration=0.1 mM,"(A) Molecular structures and 1D conductance histograms of
+molecules S-T1 (10-4.02±0.11 G0), S-T2 (10-4.05±0.04 G0) and S-T3 (10-3.91±0.03 G0)
+at 0.1 mM.",molecule_profile+paper_methods,cond-569a9d7276e9e3a0; cond-8dabe96a1e022cd2,569a9d7276e9e3a0; 8dabe96a1e022cd2,anie2020_anie201913344#S-24b4a3c19e,2,2,1.000000e-04,-4,10-4.0 G0,G0,8.912509e-05; 1.000000e-04,MCBJ,,,0.1 mM,,,,,THF,solution,,,,,,unresolved,,4,"Accordingly, we attribute
+the conductance peaks around 10-4.0 G0 to single-stacking
+junctions of S-T2 and S-T3.",0.97,1,同一分子出现 2 个不同数值，需核对
+anie2020_anie201913344#3,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T3,,,,concentration=0.1 mM,"molecules S-T1 (10-4.02±0.11 G0), S-T2 (10-4.05±0.04 G0) and S-T3 (10-3.91±0.03 G0)",table_row+paper_methods,cond-e74c9f31e568e100; cond-a35a81831b0dc767; cond-77d4bf2d04ae5f94,e74c9f31e568e100; a35a81831b0dc767; 77d4bf2d04ae5f94,anie2020_anie201913344#S-80671ebc04,3,2,1.230269e-04,-3.91,10-3.91±0.03 G0,G0,8.912509e-05; 1.230269e-04,MCBJ,,,0.1 mM,,,,,THF,solution,,,,,,unresolved,,4,"(A) Molecular structures and 1D conductance histograms of
+molecules S-T1 (10-4.02±0.11 G0), S-T2 (10-4.05±0.04 G0) and S-T3 (10-3.91±0.03 G0)
+at 0.1 mM.",0.97,1,同一分子出现 2 个不同数值，需核对
+anie2020_anie201913344#4,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T1-Cl,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-2940b9cdbba7f06f; cond-ea7acaf7d83563fd; cond-8fd1d9c58ad900fa,2940b9cdbba7f06f; ea7acaf7d83563fd; 8fd1d9c58ad900fa,anie2020_anie201913344#S-f8cb979beb,3,2,9.772372e-05,-4.01,10-4.01±0.09 G0,G0,9.772372e-05; 0.00977237221,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,4,"Interestingly, single-stacking junctions of S-T1
+derivatives with substituent groups, i.e., chlorine S-T1-Cl
+(10-4.01±0.09 G0, 7.7±1.6 nS) and bromine S-T1-Br (10-4.07±0.02 G0,
+6.6±0.4 nS), and fused-ring thiophene S-TTT (10-3.97±0.05 G0,
+8.3±0.9 nS) also show similar conductance values centered at 10-4.0
+G0 (Figure 2B), suggesting that charge transport ability through
+the single-stacking junctions based on thiophene units is nearly
+independent of the conjugation pattern.",0.94,1,同一分子出现 2 个不同数值，需核对；代表值本身标记待复核
+anie2020_anie201913344#5,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T1-Br,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-bf6759a767505571; cond-8b4858782b4416d4; cond-a1f76d1c76310272,bf6759a767505571; 8b4858782b4416d4; a1f76d1c76310272,anie2020_anie201913344#S-fedb3d1d3a,3,2,8.511380e-05,-4.07,10-4.07±0.02 G0,G0,8.511380e-05; 0.008128305162,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,4,"Interestingly, single-stacking junctions of S-T1
+derivatives with substituent groups, i.e., chlorine S-T1-Cl
+(10-4.01±0.09 G0, 7.7±1.6 nS) and bromine S-T1-Br (10-4.07±0.02 G0,
+6.6±0.4 nS), and fused-ring thiophene S-TTT (10-3.97±0.05 G0,
+8.3±0.9 nS) also show similar conductance values centered at 10-4.0
+G0 (Figure 2B), suggesting that charge transport ability through
+the single-stacking junctions based on thiophene units is nearly
+independent of the conjugation pattern.",0.94,1,同一分子出现 2 个不同数值，需核对；代表值本身标记待复核
+anie2020_anie201913344#6,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-TTT,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-05c213db46cbb1da; cond-13057a71b776d657; cond-9e7e3732614fbd1c,05c213db46cbb1da; 13057a71b776d657; 9e7e3732614fbd1c,anie2020_anie201913344#S-585aaf9103,3,2,1.071519e-04,-3.97,10-3.97±0.05 G0,G0,1.000000e-04; 1.071519e-04,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,4,"Interestingly, single-stacking junctions of S-T1
+derivatives with substituent groups, i.e., chlorine S-T1-Cl
+(10-4.01±0.09 G0, 7.7±1.6 nS) and bromine S-T1-Br (10-4.07±0.02 G0,
+6.6±0.4 nS), and fused-ring thiophene S-TTT (10-3.97±0.05 G0,
+8.3±0.9 nS) also show similar conductance values centered at 10-4.0
+G0 (Figure 2B), suggesting that charge transport ability through
+the single-stacking junctions based on thiophene units is nearly
+independent of the conjugation pattern.",0.94,1,同一分子出现 2 个不同数值，需核对；代表值本身标记待复核
+anie2020_anie201913344#7,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-P1,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-f535bdd35b6e8d23,f535bdd35b6e8d23,anie2020_anie201913344#S-87fd54a66d,1,1,4.570882e-05,-4.34,10-4.34±0.01 G0,G0,4.570882e-05,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,4,"To explore the
+universality of the above findings, we extended the studies to
+benzene-based junctions with fused-ring from phenyl (S-P1) to
+naphthyl (S-P2) and to anthryl (S-P3) as shown in Figure S6. The
+conductance of S-P1 (10-4.34±0.01 G0, 3.5±0.05 nS) and S-P2
+(10-4.42±0.10 G0, 3.0±0.7 nS) are similar but decrease apparently for
+S-P3 (10-4.60±0.08 G0, 1.9±0.3 nS).",0.94,1,代表值本身标记待复核
+anie2020_anie201913344#8,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-P2,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-fa01ce939a79457b,fa01ce939a79457b,anie2020_anie201913344#S-c8ed9711da,1,1,3.801894e-05,-4.42,10-4.42±0.10 G0,G0,3.801894e-05,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,4,"To explore the
+universality of the above findings, we extended the studies to
+benzene-based junctions with fused-ring from phenyl (S-P1) to
+naphthyl (S-P2) and to anthryl (S-P3) as shown in Figure S6. The
+conductance of S-P1 (10-4.34±0.01 G0, 3.5±0.05 nS) and S-P2
+(10-4.42±0.10 G0, 3.0±0.7 nS) are similar but decrease apparently for
+S-P3 (10-4.60±0.08 G0, 1.9±0.3 nS).",0.94,1,代表值本身标记待复核
+anie2020_anie201913344#9,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-P3,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-85edfa43549f2a65; cond-33d6a567a3857405,85edfa43549f2a65; 33d6a567a3857405,anie2020_anie201913344#S-045ef6485a,2,2,3.871922e-05,-4.412073402,3.0±0.7 nS,nS,2.511886e-05; 3.871922e-05,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,4,"To explore the
+universality of the above findings, we extended the studies to
+benzene-based junctions with fused-ring from phenyl (S-P1) to
+naphthyl (S-P2) and to anthryl (S-P3) as shown in Figure S6. The
+conductance of S-P1 (10-4.34±0.01 G0, 3.5±0.05 nS) and S-P2
+(10-4.42±0.10 G0, 3.0±0.7 nS) are similar but decrease apparently for
+S-P3 (10-4.60±0.08 G0, 1.9±0.3 nS).",0.94,1,同一分子出现 2 个不同数值，需核对；代表值本身标记待复核
+anie2020_anie201913344#10,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T2-S,,,,concentration=0.1 mM,"The concentrationdependent behavior of S-T3-S found here is different from that of
+oligothiophene reported by Capozzi et al.[7b] The discrepancy was
+possibly attributed to the structural difference between
+oligothiophene and the thiophene/phenylene co-oligomer which
+forms intermolecular complexes with the increasing
+concentrations.[17] However, no concentrat…",molecule_profile+paper_methods,cond-a04f5a37a417def5,a04f5a37a417def5,anie2020_anie201913344#S-be390003e6,1,1,1.659587e-04,-3.78,10-3.78±0.05 G0,G0,1.659587e-04,MCBJ,,,0.1 mM,,,,,THF,solution,,,,,,unresolved,,5,"Different from the structure-independent conductance of singlestaking junctions, the conductance of single-molecule junctions
+decreased significantly from 10-3.43±0.10 G0 (29.5±6.9 nS, S-T1-S)
+to 10-3.78±0.05 G0 (12.8±0.2 nS, S-T2-S), as shown in Figure 4C.
+For S-T3-S, significant concentration-dependence is observed",0.97,0,
+anie2020_anie201913344#11,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T1-S,,,,,"The conductance of molecular junctions was characterized using
+MCBJ
+technique
+in
+solution
+(tetrahydrofuran:1,3,5trimethylbenzene = 1:4, v/v) with/without 0.1 mM target molecules
+at a bias voltage of 0.1 V (Figure 1A).",paper_methods,cond-150dbf63426daa11,150dbf63426daa11,anie2020_anie201913344#S-b2461ab9e3,1,1,3.715352e-04,-3.43,10-3.43±0.10 G0,G0,3.715352e-04,MCBJ,,,,,,,,THF,solution,,,,,,unresolved,,5,"Different from the structure-independent conductance of singlestaking junctions, the conductance of single-molecule junctions
+decreased significantly from 10-3.43±0.10 G0 (29.5±6.9 nS, S-T1-S)
+to 10-3.78±0.05 G0 (12.8±0.2 nS, S-T2-S), as shown in Figure 4C.
+For S-T3-S, significant concentration-dependence is observed",0.94,1,代表值本身标记待复核
+anie2020_anie201913344#12,anie2020_anie201913344,anie2020_anie201913344.pdf,10.1002/anie.201913344,Structure-Independent Conductance of Thiophene-Based Single-Stacking Junctions,Angew. Chem. Int. Ed.,2020,S-T3-S,,,,concentration=0.1 mM,"(9.9±1.2 nS, 0.1 mM)",same_sentence+paper_methods,cond-afff909a98347b09,afff909a98347b09,anie2020_anie201913344#S-f5cb870444,1,1,1.277734e-04,-3.893559462,9.9±1.2 nS,nS,1.277734e-04,MCBJ,,,0.1 mM,,,,,THF,solution,,,,,,unresolved,,5,"with the conductance increasing from 10-4.31±0.07 G0 (3.8±0.6 nS,
+0.001 mM) to 10-3.89±0.05 G0 (9.9±1.2 nS, 0.1 mM), as shown in
+Figure 4D. Figure 4E shows the 2D conductance-distance
+histogram and electronic coupling through flicker noise analysis
+of S-T3-S at 0.1 mM.",0.6,1,代表值本身标记待复核
+anie2024_anie202415978#0,anie2024_anie202415978,anie2024_anie202415978.pdf,10.1002/anie.202415978,Single‐Molecule Conductance of Staffanes,Angewandte Chemie International Edition,2024,,,,,measurement_method=STM-BJ,"We also find a molecular peak feature near 10 3 G0 at short
+displacements in some alkanes (Figure S4, S6) that has also
+been observed in previous STM-BJ measurements of
+bis(thiomethyl)alkanes.[46] Its p",same_sentence,cond-1116e1475396a89a,1116e1475396a89a,anie2024_anie202415978#S-13c15ef6b6,1,1,0.001,-3,10 3 G0,G0,0.001,STM-BJ,,,,,,,,,,,,,,,unresolved,,3,"We also find a molecular peak feature near 10 3 G0 at short
+displacements in some alkanes (Figure S4, S6) that has also
+been observed in previous STM-BJ measurements of
+bis(thiomethyl)alkanes.[46] Its presence appears to correlate
+with high applied voltage bias (Figure S2c), though a full
+investigation on its origins is outside the scope of this
+manuscript.",0.93,1,论文未给出明确分子标号；代表值本身标记待复核
+anie2024_anie202415978#1,anie2024_anie202415978,anie2024_anie202415978.pdf,10.1002/anie.202415978,Single‐Molecule Conductance of Staffanes,Angewandte Chemie International Edition,2024,[1]staffane,thiomethyl-terminated [1]staffane,thiomethyl-terminated [1]staffane,,,"First, though
+staffanes are composed of weakly conjugated C C
+σ-bonds, staffanes carry a shallower conductance decay
+value (β = 0.84 � 0.02 n 1) than alkane chain analogs
+(β = 0.96 � 0.03 n 1) when measured with the scanning
+tunneling microscopy break junction (STM-BJ) technique.",paper_methods,cond-ead9bf3a41abe483; cond-54ec803644224382,ead9bf3a41abe483; 54ec803644224382,anie2024_anie202415978#S-7f6089df82,2,2,8.170000e-04,-3.087777943,8.17×10 4 G0,G0,8.170000e-04; 0.00442,STM-BJ,,,,,,,,,,,,,,,paper_name,,4,"Finally, we find the most probable conductance of the
+simplest staffane 1 (8.17×10 4 G0, Figure 1d) is five-times
+lower than the β decay trendline for the longer 2-5 staffanes
+would predict (4.42×10 3 G0, Figure 1f, Table S3).",0.57,1,同一分子出现 2 个不同数值，需核对；代表值本身标记待复核
+hlca2024_hlca202400155#0,hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,,,,,,"All commercially available reagents for sample
+preparation and STM BJ measurements were used as
+received.",paper_methods,cond-66d329f66ca0529e; cond-97d4544b91cdd512; cond-d470ad68a4a78cd3,66d329f66ca0529e; 97d4544b91cdd512; d470ad68a4a78cd3,hlca2024_hlca202400155#S-a41f049c66,3,3,6.324139e-05,-4.198998577,4.9 nS,nS,2.581281e-07; 1.290641e-06; 6.324139e-05,STM-BJ,,,,,,,,,,,,,,,unresolved,,1,"Molecular junctions containing 4-pyridyl anchors displayed two stable configurations with
+conductance values of 4.9 nS and 20 pS, respectively.",0.9,1,同一分子出现 3 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+hlca2024_hlca202400155#1,hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,AQ-2,"2,6-Bis[4-(acetylsulfanyl)phenylethynyl]anthracene-9,10-dione","2,6-Bis[4-(acetylsulfanyl)phenylethynyl]anthracene-9,10-dione",GL,"configuration_or_state=GL; sample_size=2
+junctions","henylene thioacetate functional group leads to AQ-2
+junctions with predominantly one type of MJ configuration and the most probable conductance value
+GL = 0.1 nS.",same_sentence+paper_methods,cond-853b0b43981021ed; cond-68117313fdf817f2,853b0b43981021ed; 68117313fdf817f2,hlca2024_hlca202400155#S-f300515dfc,2,1,1.290641e-06,-5.889194657,0.1 nS,nS,1.290641e-06,STM-BJ,,,,,,"2
+junctions",,,,,,,,,paper_name,,4,"Results in Figures 3 to 5 provide evidence that
+phenylene thioacetate functional group leads to AQ-2
+junctions with predominantly one type of MJ configuration and the most probable conductance value
+GL = 0.1 nS.",0.97,0,
+hlca2024_hlca202400155#2,hlca2024_hlca202400155,hlca2024_hlca202400155.pdf,10.1002/hlca.202400155,Single Molecule Conductance of Anthraquinone‐Based Molecular Wire: Effect of the Anchoring Group,Helvetica Chimica Acta,2025,AQ-1,"2,6-Bis(pyridin-4-ylethynyl)anthracene-9,10-dione","2,6-Bis(pyridin-4-ylethynyl)anthracene-9,10-dione",GL,"configuration_or_state=GL; sample_size=1
+junctions","In the case of 4-pyridyl anchors (AQ-1
+junctions) two configurations are possible with high
+conductance GH equal to 4.9 nS and low conductance
+GL equal to 20 pS.",same_sentence+paper_methods,cond-eaa7b0e0ec31ca97; cond-13ca051c6e1926dc; cond-09bd6f22825c2855; cond-958511a0f1f32544; cond-6751ba320afea2f6,eaa7b0e0ec31ca97; 13ca051c6e1926dc; 09bd6f22825c2855; 958511a0f1f32544; 6751ba320afea2f6,hlca2024_hlca202400155#S-52fc8f8862,5,2,6.324139e-05,-4.198998577,4.9 nS,nS,2.581281e-07; 6.324139e-05,STM-BJ,,,,,,"1
+junctions",,,,,,,,,paper_name,,4,"In the case of 4-pyridyl anchors (AQ-1
+junctions) two configurations are possible with high
+conductance GH equal to 4.9 nS and low conductance
+GL equal to 20 pS.",0.97,1,同一分子出现 2 个不同数值，需核对
+jacs2012_ja307407e#0,jacs2012_ja307407e,jacs2012_ja307407e.pdf,10.1021/ja307407e,Single-Molecule Electrochemical Gating in Ionic Liquids,J. Am. Chem. Soc.,2012,,,,,environment=electrochemical,"ached to gold contacts at both ends through
+-(CH2)6S- groups, and gating of the redox state was achieved
+with the electrochemical potential.",same_sentence+paper_methods,cond-7e99f78d8b8a8fd4,7e99f78d8b8a8fd4,jacs2012_ja307407e#S-2f6899a5f1,1,1,77438.43967,4.888956594,6S,S,77438.43967,,Au,,,,,,,HMIPF6 ionic liquid,electrochemical,,,,,,unresolved,,2,"The redox active pyrrolo-tetrathiafulvalene (pTTF)
+moiety was attached to gold contacts at both ends through
+-(CH2)6S- groups, and gating of the redox state was achieved
+with the electrochemical potential.",0.48,1,论文未给出明确分子标号；代表值本身标记待复核
+jacs2012_ja307407e#1,jacs2012_ja307407e,jacs2012_ja307407e.pdf,10.1021/ja307407e,Single-Molecule Electrochemical Gating in Ionic Liquids,J. Am. Chem. Soc.,2012,6pTTF6,,,,bias_voltage=+0.6 V; environment=electrochemical,"Figure 9. (a) Plot of conductance of 6pTTF6 against the sample
+electrochemical potential (with Vbias = +0.6 V) and (b) the plot in (a)
+overlaid with a cyclic voltammogram (blue line) of a 6pTTF6
+monolayer.",molecule_profile+paper_methods,cond-e480afe4d288df33; cond-4e4341b89dc37a7b; cond-ded8472481ff83f3,e480afe4d288df33; 4e4341b89dc37a7b; ded8472481ff83f3,jacs2012_ja307407e#S-36c5808db7,3,2,6.453203e-06,-5.190224652,0.5 nS,nS,6.453203e-06; 2.581281e-05,,Au,,,+0.6 V,,,,HMIPF6 ionic liquid,electrochemical,,,,,,unresolved,,7,"the molecular conductance away from these redox transitions
+has the signiﬁcantly smaller value of ∼0.5 nS.",0.97,1,同一分子出现 2 个不同数值，需核对
+jacs2016_jacs5b11559#0,jacs2016_jacs5b11559,jacs2016_jacs5b11559.pdf,10.1021/jacs.5b11559,Site-Selection in Single-Molecule Junction for Highly Reproducible Molecular Electronics,J. Am. Chem. Soc.,2016,III,,,,measurement_method=MCBJ,"Upon the bending of the MCBJ substrate in the presence of BDT molecules, three distinct
+phases (I, II, III) are typically observed in the hybrid spectro-electric data (Fig. 2).",molecule_profile+paper_methods,cond-f426107d5b298e2d; cond-ceeb99b8fb40d01a; cond-89eda71e937dc542,f426107d5b298e2d; ceeb99b8fb40d01a; 89eda71e937dc542,jacs2016_jacs5b11559#S-7f804116cd,3,2,1.000000e-04,-4,10 -4 G0,G0,1.000000e-04; 0.02,MCBJ,Au,,,,,,room temperature,ethanol,ambient,,,,,,unresolved,,5,"Finally, rupture of
+the molecular junction leads to a second conductance drop (< 10 -4 G0) accompanied by a loss of
+the marked SERS enhancement and a flat I-V response (Fig. 2a-c, III).",0.97,1,同一分子出现 2 个不同数值，需核对
+jacs2016_jacs5b11559#1,jacs2016_jacs5b11559,jacs2016_jacs5b11559.pdf,10.1021/jacs.5b11559,Site-Selection in Single-Molecule Junction for Highly Reproducible Molecular Electronics,J. Am. Chem. Soc.,2016,,,,,electrode=Au,"case, after the initial rupture of the Au nano-junction, the metallic contact is re-established by
+retracting the pus-rod until a conductance value of 3 G0 is obtained.",same_sentence+paper_methods,cond-e007de29eae24e8f; cond-e8450c70e57994a5; cond-31624b5bd051e80c; cond-ce162861b50019d5; cond-7e1be0d32de62773; cond-a2087faed2d8159a; cond-4f33d9c7b7abb775,e007de29eae24e8f; e8450c70e57994a5; 31624b5bd051e80c; ce162861b50019d5; 7e1be0d32de62773; a2087faed2d8159a; 4f33d9c7b7abb775,jacs2016_jacs5b11559#S-2586369160,7,6,3,0.4771212547,3 G0,G0,3.000000e-04; 0.01; 0.02; 0.1; 1; 3,,Au,,,,,,room temperature,ethanol,ambient,,,,,,unresolved,,14,"case, after the initial rupture of the Au nano-junction, the metallic contact is re-established by
+retracting the pus-rod until a conductance value of 3 G0 is obtained.",0.93,1,同一分子出现 6 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+jacs2016_jacs5b11559#2,jacs2016_jacs5b11559,jacs2016_jacs5b11559.pdf,10.1021/jacs.5b11559,Site-Selection in Single-Molecule Junction for Highly Reproducible Molecular Electronics,J. Am. Chem. Soc.,2016,BDT,"1,4-benzenedithiol","benzene-1,4-dithiol",,electrode=Au,"In the
+present study, the vibrational energy fluctuation is found be under 20 cm-1, which is a two-fold
+increase with respect to the variability observed in the vibrational spectra of self-assembled
+monolayers (SAM) of BDT on Au.",molecule_profile+paper_methods,cond-94853effa0126dec,94853effa0126dec,jacs2016_jacs5b11559#S-7c9dac8fb9,1,1,1,0,1 G0,G0,1,,Au,,,,,,room temperature,ethanol,ambient,,,4691729,C1=CC(=CC=C1S)S,WYLQRHZSKIDFEP-UHFFFAOYSA-N,pubchem,outputs/structure_images/pubchem_4691729.png,6,"Three distinct regions can be distinguished: unbroken metallic contact (I), featuring conductance
+values over 1 G0 with weak background SERS signals; the single-molecule regime (II), marked
+by the presence of a conductance step in the region of 10-2 G0 and a large enhancement of the",0.97,0,
+jacs2017_jacs7b03393#0,jacs2017_jacs7b03393,jacs2017_jacs7b03393.pdf,10.1021/jacs.7b03393,Stretching-Induced Conductance Variations as Fingerprints of Contact Configurations in Single-Molecule Junctions,J. Am. Chem. Soc.,2017,,,,,anchor_group=thiol,"gauche defects 8-9, 18, 31 or thiol (rather
+than thiolate) molecule termination.20, 40, 58, 61 In our
+experiments, we thus concentrate only on the ‘high’ and
+‘medium’ conductance regimes, and do not attempt to
+identify the ‘low’ conductance peaks that appear below 104
+G0.",same_sentence+paper_methods,cond-4242ca63538b52eb; cond-cabbb1c811bcb7d7; cond-5aea1c59aa4dfc62; cond-b6a092e57cf3bb45; cond-aef1877577394cba; cond-b350d9119d865be1; cond-8a8c044e48d51f82; cond-c1f02c63f4bb537e; cond-bc11f4250a0a949e; cond-eaf4713c87c29e06,4242ca63538b52eb; cabbb1c811bcb7d7; 5aea1c59aa4dfc62; b6a092e57cf3bb45; aef1877577394cba; b350d9119d865be1; 8a8c044e48d51f82; c1f02c63f4bb537e; bc11f4250a0a949e; eaf4713c87c29e06,jacs2017_jacs7b03393#S-b06dd996ba,10,9,10000,4,"104
+G0",G0,3.400000e-04; 3.500000e-04; 4.700000e-04; 6.800000e-04; 7.000000e-04; 8.400000e-04; 1; 6; 10000,,Au,thiol,,,,,,,vacuum,,,,,,unresolved,,6,"were assigned to gauche defects 8-9, 18, 31 or thiol (rather
+than thiolate) molecule termination.20, 40, 58, 61 In our
+experiments, we thus concentrate only on the ‘high’ and
+‘medium’ conductance regimes, and do not attempt to
+identify the ‘low’ conductance peaks that appear below 104
+G0.",0.93,1,同一分子出现 9 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+jacs2017_jacs7b03393#1,jacs2017_jacs7b03393,jacs2017_jacs7b03393.pdf,10.1021/jacs.7b03393,Stretching-Induced Conductance Variations as Fingerprints of Contact Configurations in Single-Molecule Junctions,J. Am. Chem. Soc.,2017,C6DT,"1,6-hexanedithiol","hexane-1,6-dithiol",,electrode=Au,"Based on the
+combined DFT and NEGF approach, we now establish the
+correlations between three distinct electromechanical
+characteristics of a C6DT junction and specific Au-S
+contact atomic structures.",molecule_profile+paper_methods,cond-f7d932159f27d1f4; cond-806baada36dc0902; cond-d7ef579457cd2ce0; cond-7aab7ed35d2bcdb6; cond-fca12a6e0fb82ae9,f7d932159f27d1f4; 806baada36dc0902; d7ef579457cd2ce0; 7aab7ed35d2bcdb6; fca12a6e0fb82ae9,jacs2017_jacs7b03393#S-21440158ce,5,4,1000,3,"103
+G0",G0,1.000000e-04; 0.001; 1; 1000,,Au,,,,,,,,vacuum,,,14491,C(CCCS)CCS,SRZXCOWFGPICGA-UHFFFAOYSA-N,pubchem,outputs/structure_images/pubchem_14491.png,3,"single-atom contacts and also in a low-G regime from 103
+G0 to 10-4 G0, the range of which covers the conductance
+of Au-C6DT-Au single-molecule junctions reported in the
+previous studies (Figure 1b).6, 48 The fact that most
+junctions are dissociated under relatively small amount of
+displacement, Ld ~ 1 nm, indicates the non-negligible role
+of thermal fluctuations on the stability of Au-C6DT-Au
+structures at the low-vd conditions.49
+Effects of mechanical straining on electron transport
+through the C6DT junctions were evaluated by
+investigating the trace shape of plateaus at around 10-3 G0
+in the individual G-t curves acquired at vd = 0.6 pm/s
+(Figure 1c) and 6 pm/s (Figure 1d).",0.97,1,同一分子出现 4 个不同数值，需核对；代表值本身标记待复核
+jacs2021_jacs0c12664#0,jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,10.1021/jacs.0c12664,Single-Molecule Charge Transport through Positively Charged Electrostatic Anchors,J. Am. Chem. Soc.,2021,BIPY,"4,4'-bipyridine",4-pyridin-4-ylpyridine,LC,configuration_or_state=LC,"ed conductance values, namely, a low-conductance (LC) state centered at ~10-3.9 G0 and",same_sentence,cond-5ce043fa340ea971,5ce043fa340ea971,jacs2021_jacs0c12664#S-e30224bf3b,1,1,1.258925e-04,-3.9,10-3.9 G0,G0,1.258925e-04,,,,,,,,,,,,,11107,C1=CN=CC=C1C2=CC=NC=C2,MWVTWFVJZLCBMC-UHFFFAOYSA-N,pubchem,outputs/structure_images/pubchem_11107.png,5,"observed conductance values, namely, a low-conductance (LC) state centered at ~10-3.9 G0 and",0.6,1,代表值本身标记待复核
+jacs2021_jacs0c12664#1,jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,10.1021/jacs.0c12664,Single-Molecule Charge Transport through Positively Charged Electrostatic Anchors,J. Am. Chem. Soc.,2021,,,,,electrode=Au,conductance quantum - corresponding to Au-Au point contacts and more peaks below 1 G0,same_sentence,cond-5934d9ab286b73d9; cond-9ffe2e4cc3c369e2; cond-f6025636aeec1000; cond-0c2eb65e86f29387; cond-23b88048d3a125c6; cond-140c747c657830b4; cond-50df0ef8690f7770,5934d9ab286b73d9; 9ffe2e4cc3c369e2; f6025636aeec1000; 0c2eb65e86f29387; 23b88048d3a125c6; 140c747c657830b4; 50df0ef8690f7770,jacs2021_jacs0c12664#S-b6702a2089,7,7,1,0,1 G0,G0,7.943282e-06; 6.025596e-05; 5.011872e-04; 0.001; 0.001258925412; 0.005011872336; 1,,Au,,,,,,,,,,,,,,unresolved,,5,conductance quantum - corresponding to Au-Au point contacts and more peaks below 1 G0,0.56,1,同一分子出现 7 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+jacs2021_jacs0c12664#2,jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,10.1021/jacs.0c12664,Single-Molecule Charge Transport through Positively Charged Electrostatic Anchors,J. Am. Chem. Soc.,2021,BIPY-Me2+,"1,1'-dimethyl-4,4'-bipyridinium",1-methyl-4-(1-methylpyridin-1-ium-4-yl)pyridin-1-ium,LC,configuration_or_state=LC,"eaks in the 1D conductance histograms - namely, a LC state centered at ~10-3.8 G0 and",same_sentence,cond-2bbdc681c1f5218b; cond-75fa99ce3a5364e0; cond-3adfbf930f062faa,2bbdc681c1f5218b; 75fa99ce3a5364e0; 3adfbf930f062faa,jacs2021_jacs0c12664#S-af18755035,3,3,1.584893e-04,-3.8,10-3.8 G0,G0,3.162278e-05; 1.584893e-04; 0.01,,,,,,,,,,,,,15939,C[N+]1=CC=C(C=C1)C2=CC=[N+](C=C2)C,INFDPOAKFNIJBF-UHFFFAOYSA-N,pubchem,outputs/structure_images/pubchem_15939.png,6,"The single BIPY-Me2+ junction (Figure 2e) also shows (Figure 2f and Figure S31) two well-separated peaks in the 1D conductance histograms - namely, a LC state centered at ~10-3.8 G0 and",0.97,1,同一分子出现 3 个不同数值，需核对
+jacs2021_jacs0c12664#3,jacs2021_jacs0c12664,jacs2021_jacs0c12664.pdf,10.1021/jacs.0c12664,Single-Molecule Charge Transport through Positively Charged Electrostatic Anchors,J. Am. Chem. Soc.,2021,BIPY-Me•+,"1,1'-dimethyl-4,4'-bipyridin-1-ium","1,1'-dimethyl-4,4'-bipyridin-1-ium",LC,configuration_or_state=LC,"Me•2BF4, BIPY-Me•2PF6, BIPY-Me•2SbF6 - with their LC states centered on ~10-4.0 G0",same_sentence,cond-60d6ee01ab09c5f0,60d6ee01ab09c5f0,jacs2021_jacs0c12664#S-c0bd562cfd,1,1,1.000000e-04,-4,10-4.0 G0,G0,1.000000e-04,,,,,,,,,,,,,,,,paper_name,,10,"binary conductance feature in the case of all three compounds - namely, BIPY-Me•2BF4, BIPY-Me•2PF6, BIPY-Me•2SbF6 - with their LC states centered on ~10-4.0 G0, while their HC states",0.6,1,代表值本身标记待复核
+natcomm2017_ncomms15195#0,natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10.1038/ncomms15195,High conductance values in pi-folded molecular junctions,Nature Communications,2017,,,,,measurement_method=STM-BJ,"nning tunnelling microscopy-based break junction (STM-BJ)
+technique50,51, reveal exceptionally high conductance values (G)
+in the order of 10 1 G0 and a low length decay constant ( ) of
+0.02 Å 1.",same_sentence+paper_methods,cond-fabb369064fa157d; cond-92979b11ed4998ed; cond-a05a9b18af04c17c; cond-8d8af3e2aa396012; cond-40a68a45aa6162b7; cond-f4ab7bf1df5c37f3; cond-ce045b9c2cd7ef4e; cond-a0a4b42ddbb75fe6,fabb369064fa157d; 92979b11ed4998ed; a05a9b18af04c17c; 8d8af3e2aa396012; 40a68a45aa6162b7; f4ab7bf1df5c37f3; ce045b9c2cd7ef4e; a0a4b42ddbb75fe6,natcomm2017_ncomms15195#S-aaeed0a59f,8,4,0.1,-1,10 1 G0,G0,1.000000e-04; 0.01; 0.017; 0.1,STM-BJ,,,,,,,,,solution,,,,,,unresolved,,2,"As a matter of fact, single-molecule conductance
+measurements carried out on this series of foldamers, using the
+scanning tunnelling microscopy-based break junction (STM-BJ)
+technique50,51, reveal exceptionally high conductance values (G)
+in the order of 10 1 G0 and a low length decay constant ( ) of
+0.02 Å 1.",0.93,1,同一分子出现 4 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+natcomm2017_ncomms15195#1,natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10.1038/ncomms15195,High conductance values in pi-folded molecular junctions,Nature Communications,2017,dimer-NH2,,,,anchor_group=amine,"A comparison of the
+HOMO and HOMO-1 for the CH-p and p-p conformers in the
+simplest foldamer, dimer-NH2, illustrates the differences between
+conformers (Supplementary Fig. 7).",molecule_profile+paper_methods,cond-278d15dc6ba68360; cond-9321e4678d1b635e,278d15dc6ba68360; 9321e4678d1b635e,natcomm2017_ncomms15195#S-ea3bec54b5,2,2,0.1,-1,10 1 G0,G0,0.1; 0.215,,,amine,,,,,,,solution,,,,,,unresolved,,6,"The most intense (higher
+counting) conductance peak, which corresponds to the most
+probable molecular junction conﬁguration, shows very large
+conductance values in the range of 10 1 G0 for all foldamers:
+0.215 G0 for dimer-NH2; 0.195 G0 for trimer-NH2; 0.178 G0 for
+tetramer-NH2; and 0.168 G0 for pentamer-NH2.",0.97,1,同一分子出现 2 个不同数值，需核对；代表值本身标记待复核
+natcomm2017_ncomms15195#2,natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10.1038/ncomms15195,High conductance values in pi-folded molecular junctions,Nature Communications,2017,trimer-NH2,,,,anchor_group=amine,0.195 G0 for trimer-NH2,same_sentence+paper_methods,cond-16f68c441fe38ec4; cond-4a8906a8894a3b30,16f68c441fe38ec4; 4a8906a8894a3b30,natcomm2017_ncomms15195#S-cefc1978e3,2,1,0.195,-0.7099653886,0.195 G0,G0,0.195,,,amine,,,,,,,solution,,,,,,unresolved,,6,"The most intense (higher
+counting) conductance peak, which corresponds to the most
+probable molecular junction conﬁguration, shows very large
+conductance values in the range of 10 1 G0 for all foldamers:
+0.215 G0 for dimer-NH2; 0.195 G0 for trimer-NH2; 0.178 G0 for
+tetramer-NH2; and 0.168 G0 for pentamer-NH2.",0.97,0,
+natcomm2017_ncomms15195#3,natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10.1038/ncomms15195,High conductance values in pi-folded molecular junctions,Nature Communications,2017,tetramer-NH2,,,,anchor_group=amine,"0.178 G0 for
+tetramer-NH2",same_sentence+paper_methods,cond-8ecedc5b4ea17138,8ecedc5b4ea17138,natcomm2017_ncomms15195#S-aa11ea0b51,1,1,0.178,-0.7495799977,0.178 G0,G0,0.178,,,amine,,,,,,,solution,,,,,,unresolved,,6,"The most intense (higher
+counting) conductance peak, which corresponds to the most
+probable molecular junction conﬁguration, shows very large
+conductance values in the range of 10 1 G0 for all foldamers:
+0.215 G0 for dimer-NH2; 0.195 G0 for trimer-NH2; 0.178 G0 for
+tetramer-NH2; and 0.168 G0 for pentamer-NH2.",0.97,0,
+natcomm2017_ncomms15195#4,natcomm2017_ncomms15195,natcomm2017_ncomms15195.pdf,10.1038/ncomms15195,High conductance values in pi-folded molecular junctions,Nature Communications,2017,pentamer-NH2,,,,anchor_group=amine,and 0.168 G0 for pentamer-NH2.,same_sentence+paper_methods,cond-30d1e0c9921288c8,30d1e0c9921288c8,natcomm2017_ncomms15195#S-bb2e4f011a,1,1,0.168,-0.7746907183,0.168 G0,G0,0.168,,,amine,,,,,,,solution,,,,,,unresolved,,6,"The most intense (higher
+counting) conductance peak, which corresponds to the most
+probable molecular junction conﬁguration, shows very large
+conductance values in the range of 10 1 G0 for all foldamers:
+0.215 G0 for dimer-NH2; 0.195 G0 for trimer-NH2; 0.178 G0 for
+tetramer-NH2; and 0.168 G0 for pentamer-NH2.",0.97,0,
+natmater2019_s41563#0,natmater2019_s41563,natmater2019_s41563.pdf,10.1038/s41563-018-0265-4,Anti-resonance features of destructive quantum interference in single-molecule thiophene junctions achieved by electrochemical gating,Nature Materials,2019,"2,4-TP-SAc",,,,bias_voltage=-0.6 V,"A pronounced conductance peak located at
+10-5.0±0.03 G0 (conductance quantum, G0 = 2e2/h) was obtained for 2,4-TP-SAc at -0.6 V, and shifted
+for almost two orders of magnitude t",same_sentence+paper_methods,cond-9384ccfb9c57cf81; cond-aa24d859f7fb58d3; cond-00bb0728b3f1d879; cond-93d59a41012f9c2b; cond-45aaad77875c7105; cond-9195d6f154b5911d,9384ccfb9c57cf81; aa24d859f7fb58d3; 00bb0728b3f1d879; 93d59a41012f9c2b; 45aaad77875c7105; 9195d6f154b5911d,natmater2019_s41563#S-f8be4dcdfc,6,5,1.000000e-05,-5,10-5.0±0.03 G0,G0,1.000000e-05; 1.258925e-05; 3.981072e-05; 3.162278e-04; 6.309573e-04,MCBJ,,,,-0.6 V,,,,,electrochemical,,,,,,unresolved,,5,"A pronounced conductance peak located at
+10-5.0±0.03 G0 (conductance quantum, G0 = 2e2/h) was obtained for 2,4-TP-SAc at -0.6 V, and shifted
+for almost two orders of magnitude to 10-3.2±0.07 G0 at 1.3 V.",0.6,1,同一分子出现 5 个不同数值，需核对；代表值本身标记待复核
+natmater2019_s41563#1,natmater2019_s41563,natmater2019_s41563.pdf,10.1038/s41563-018-0265-4,Anti-resonance features of destructive quantum interference in single-molecule thiophene junctions achieved by electrochemical gating,Nature Materials,2019,"2,5-TP-SAc",,,,bias_voltage=-0.6 V; environment=electrochemical,"To further
 investigate the role of DQI in the electrochemical gated charge transport, we studied the conductance
-
 of 2,5-TP-SAc without DQI (see Supplementary Fig. 5 for details), which increases by only 8 times
-
-from 10−3.8±0.07 G0 at −0.6 V to 10−2.9±0.02",0.9,1,同一分子出现 7 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
-natnano2009_nnano10#0,natnano2009_nnano10,natnano2009_nnano10.pdf,10.1038/nnano.2009.10,Mechanically controlled binary conductance switching of a single-molecule junction,Nature Nanotechnology,2009,bipyridine-Au,,1,1,1.600000e-04,-3.795880017,1.6×10-4 G0,G0,1.600000e-04,,Au,pyridine,2,"togram for bipyridine-Au junctions
-
-determined from over 10,000 consecutively measured conductance traces without any
-
-data selection or processing, along with a histogram measured in solvent alone. Our
-
-histogram shows two clear peaks, corresponding to the most frequently observed
-
-conductance values, centered around 1.6×10-4 G0 (Low G) and 6×10-4 G0 (High G), and a
-
-high conductance tail is seen extending to ~3 ×10-3 G0, where G0 = 2e2/h, is the quantum
-
- 2",0.94,0,
-natnano2009_nnano10#1,natnano2009_nnano10,natnano2009_nnano10.pdf,10.1038/nnano.2009.10,Mechanically controlled binary conductance switching of a single-molecule junction,Nature Nanotechnology,2009,,,13,10,6.000000e-04,-3.22184875,6×10-4 G0,G0,1.000000e-06; 1.000000e-05; 1.000000e-04; 3.000000e-04; 6.000000e-04; 0.001; 0.003; 0.004; 0.01; 10,,,,2,"junctions
-
-determined from over 10,000 consecutively measured conductance traces without any
-
-data selection or processing, along with a histogram measured in solvent alone. Our
-
-histogram shows two clear peaks, corresponding to the most frequently observed
-
-conductance values, centered around 1.6×10-4 G0 (Low G) and 6×10-4 G0 (High G), and a
-
-high conductance tail is seen extending to ~3 ×10-3 G0, where G0 = 2e2/h, is the quantum
-
- 2",0.9,1,同一分子出现 10 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+from 10-3.8±0.07 G0 at -0.6 V to 10-2.9±0.02 G0 at 1.3 V, indicating that 2,4-T",same_sentence+paper_methods,cond-bd09833565323a2d; cond-bde5d034e24022ef,bd09833565323a2d; bde5d034e24022ef,natmater2019_s41563#S-c819435f2b,2,2,1.584893e-04,-3.8,10-3.8±0.07 G0,G0,1.584893e-04; 0.001258925412,MCBJ,,,,-0.6 V,,,,,electrochemical,,,,,,unresolved,,6,"To further
+investigate the role of DQI in the electrochemical gated charge transport, we studied the conductance
+of 2,5-TP-SAc without DQI (see Supplementary Fig. 5 for details), which increases by only 8 times
+from 10-3.8±0.07 G0 at -0.6 V to 10-2.9±0.02 G0 at 1.3 V, indicating that 2,4-TP-SAc junctions with DQI
+provides more than one order of magnitude higher conductance tuning than that of the 2,5-TP-SAc
+junctions without DQI.",0.97,1,同一分子出现 2 个不同数值，需核对
+natmater2019_s41563#2,natmater2019_s41563,natmater2019_s41563.pdf,10.1038/s41563-018-0265-4,Anti-resonance features of destructive quantum interference in single-molecule thiophene junctions achieved by electrochemical gating,Nature Materials,2019,,,,,bias_voltage=-0.4 V; environment=electrochemical,"When electrochemical gating was applied, the molecular conductance increases by
+~100 times from 10-5.1±0.02 G0 at -0.4 V to 10-3.2±0.07 G0 at 1.3 V without redox process.",same_sentence+paper_methods,cond-d27f2ba50045cf03; cond-3296d45e7f0ce66d; cond-4e12431627083a82; cond-ec0f82acd997d222; cond-f51de85a77727870,d27f2ba50045cf03; 3296d45e7f0ce66d; 4e12431627083a82; ec0f82acd997d222; f51de85a77727870,natmater2019_s41563#S-bd1744dae4,5,4,7.943282e-06,-5.1,10-5.1±0.02 G0,G0,1.000000e-06; 7.943282e-06; 1.000000e-05; 6.309573e-04,MCBJ,,,,-0.4 V,,,,,electrochemical,,,,,,unresolved,,6,"When electrochemical gating was applied, the molecular conductance increases by
+~100 times from 10-5.1±0.02 G0 at -0.4 V to 10-3.2±0.07 G0 at 1.3 V without redox process.",0.93,1,同一分子出现 4 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核
+natnano2009_nnano10#0,natnano2009_nnano10,natnano2009_nnano10.pdf,10.1038/nnano.2009.10,Mechanically controlled binary conductance switching of a single-molecule junction,Nature Nanotechnology,2009,,,,,bias_voltage=25 mV,"rams shown on a log-log scale using a bin size of 10-5G0 (b)
+Sample conductance traces measured at a 25 mV bias and 16 nm/s displacement
+speed showing two c",same_sentence+paper_methods,cond-0f9f6e6b4650f8ae; cond-4d6bcf492adb7dc6; cond-d1fb8505c9bcd781; cond-6eb1e1296b4c7130; cond-741dce7227992e0d; cond-3e1d7086287f56e6; cond-ce36f612af3eec29; cond-67e0ee746fd40d59; cond-598450484ba68752; cond-08167cea729a0d37; cond-cfd5d048fde840d0; cond-579e05f9ef75ba8a; cond-41d5fb4ad729832f; cond-6cfb335dccb88e61,0f9f6e6b4650f8ae; 4d6bcf492adb7dc6; d1fb8505c9bcd781; 6eb1e1296b4c7130; 741dce7227992e0d; 3e1d7086287f56e6; ce36f612af3eec29; 67e0ee746fd40d59; 598450484ba68752; 08167cea729a0d37; cfd5d048fde840d0; 579e05f9ef75ba8a; 41d5fb4ad729832f; 6cfb335dccb88e61,natnano2009_nnano10#S-ca024c090c,14,11,1.000000e-05,-5,10-5G0,G0,1.000000e-06; 1.000000e-05; 1.000000e-04; 1.600000e-04; 3.000000e-04; 6.000000e-04; 0.001; 0.003; 0.004; 0.01; 10,,Au,,,25 mV,,,"room
+temperature","1,2,4-trichlorobenzene",ambient,,,,,,unresolved,,12,"Inset: Same histograms shown on a log-log scale using a bin size of 10-5G0 (b)
+Sample conductance traces measured at a 25 mV bias and 16 nm/s displacement
+speed showing two conductance steps in succession.",0.93,1,同一分子出现 11 个不同数值，需核对；论文未给出明确分子标号；代表值本身标记待复核

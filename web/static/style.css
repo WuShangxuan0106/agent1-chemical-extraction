@@ -235,7 +235,7 @@ body {
   align-items: start;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 840px) {
   .layout {
     grid-template-columns: 1fr;
   }
@@ -254,10 +254,10 @@ body {
   flex-direction: column;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 840px) {
   .sidebar {
     position: static;
-    max-height: none;
+    max-height: 390px;
   }
 }
 
@@ -459,6 +459,7 @@ body {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
   background: var(--panel);
@@ -466,7 +467,6 @@ body {
   border-radius: var(--radius);
   width: fit-content;
   max-width: 100%;
-  overflow-x: auto;
 }
 
 .tab {
@@ -709,6 +709,10 @@ body {
   border-radius: var(--radius);
 }
 
+.table-wrap-wide .data-table-wide {
+  min-width: 1180px;
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -747,8 +751,8 @@ body {
 }
 
 /* 复核列钉在右侧，窄窗口下不会被横向滚动遮住。 */
-.data-table th:last-child,
-.data-table td:last-child {
+.data-table th.review-cell,
+.data-table td.review-cell {
   position: sticky;
   right: 0;
   z-index: 1;
@@ -757,12 +761,87 @@ body {
   white-space: nowrap;
 }
 
-.data-table thead th:last-child {
+.data-table thead th.review-cell {
   z-index: 3;
 }
 
-.data-table tbody tr:hover td:last-child {
+.data-table tbody tr:hover td.review-cell {
   background: var(--panel-2);
+}
+
+.cell-main {
+  display: block;
+}
+
+.cell-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.cell-summary {
+  min-width: 260px;
+  max-width: 380px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.cell-name {
+  min-width: 150px;
+  max-width: 230px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.cell-code {
+  min-width: 170px;
+  max-width: 260px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.pubchem-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pubchem-link:hover {
+  text-decoration: underline;
+}
+
+.structure-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.structure-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.structure-thumb.is-empty {
+  background: var(--panel-2);
+}
+
+.structure-missing {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
 }
 
 .tag {
@@ -1092,6 +1171,30 @@ body {
   text-align: center;
   color: var(--muted);
   font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .appbar {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .brand-sub,
+  .status-pill {
+    display: none;
+  }
+
+  .layout {
+    padding: 12px 12px 24px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .source-head {
+    flex-wrap: wrap;
+  }
 }
 
 /* ---------- drawer ---------- */

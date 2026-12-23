@@ -17,6 +17,7 @@ import hashlib
 import html
 import json
 import mimetypes
+import queue
 import re
 import shutil
 import subprocess
@@ -38,6 +39,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(PROJECT_DIR))
 
 import agent1  # noqa: E402  (path is set above)
+import structures  # noqa: E402
 
 PAPERS_DIR = PROJECT_DIR / "papers"
 MANIFEST_PATH = PAPERS_DIR / "paper_manifest.csv"
@@ -68,9 +70,11 @@ MAX_UPLOAD_BYTES = 80 * 1024 * 1024  # 单篇 PDF 上限 80 MB
 # 最近一次运行的候选结果，供 /api/candidates 返回。
 _LAST_RUN: dict[str, object] = {
     "candidates": [],
+    "conditions": [],
     "coverage": [],
     "molecules": [],
     "relevance": [],
+    "structures": [],
     "finished_at": None,
 }
 _RUN_LOCK = threading.Lock()
@@ -148,13 +152,36 @@ def read_molecules_csv() -> list[dict[str, str]]:
     return read_csv_rows("molecule_conductance.csv")
 
 
+def read_conditions_csv() -> list[dict[str, str]]:
+    return read_csv_rows("value_conditions.csv")
+
+
+def read_structures_csv() -> list[dict[str, str]]:
+    return read_csv_rows("molecule_structures.csv")
+
+
 def read_relevance_csv() -> list[dict[str, str]]:
     return read_csv_rows("paper_relevance.csv")
+
+
+def structure_image_path(cid: str) -> Path | None:
+    """Return a cached PubChem PNG only for a strict numeric CID."""
+    text = str(cid or "").strip()
+    if not re.fullmatch(r"[0-9]+", text):
+        return None
+    root = (OUTPUTS_DIR / "structure_images").resolve()
+    target = (root / f"pubchem_{text}.png").resolve()
+    if target.parent != root or not target.is_file():
+        return None
+    if not structures.is_valid_png(target):
+        return None
+    return target
 
 
 # ------------------------- 人工覆盖：分子命名与复核结论 -------------------------
 
 _LABEL_OVERRIDES_PATH = OUTPUTS_DIR / "molecule_label_overrides.json"
+_STRUCTURE_OVERRIDES_PATH = OUTPUTS_DIR / "structure_overrides.json"
 _REVIEW_OVERRIDES_PATH = OUTPUTS_DIR / "candidate_review_overrides.json"
 _MOLECULE_FIELDS = {field.name for field in fields(agent1.MoleculeRow)}
 _CANDIDATE_FIELDS = {field.name for field in fields(agent1.Candidate)}
@@ -171,6 +198,9 @@ def row_identifier(row: dict) -> str:
 
 def candidate_identifier(row: dict) -> str:
     """候选行的稳定标识：由关键字段哈希得到，跨重启保持不变。"""
+    existing = str(row.get("candidate_id") or "").strip()
+    if existing:
+        return existing
     raw = "||".join(
         [
             str(row.get("paper_id", "")),
@@ -256,65 +286,203 @@ def apply_candidate_reviews(rows: list[dict]) -> list[dict]:
     return view
 
 
+def _structure_resolver() -> structures.PubChemResolver | None:
+    try:
+        return structures.PubChemResolver(
+            agent1.PUBCHEM_CACHE_PATH,
+            agent1.STRUCTURE_IMAGE_DIR,
+        )
+    except Exception:  # noqa: BLE001 - PubChem must never block the web UI
+        return None
+
+
+def _load_structure_override_map() -> dict[str, dict[str, str]]:
+    try:
+        return structures._read_structure_overrides(_STRUCTURE_OVERRIDES_PATH)
+    except Exception:  # noqa: BLE001 - malformed overrides act as no overrides
+        return {}
+
+
+def _flag_molecule_edits(
+    molecules: list[dict],
+    structures_rows: list[dict],
+) -> list[dict]:
+    """Attach read-only edit flags without changing persisted data."""
+    overrides = _load_structure_override_map()
+    structure_to_molecules: dict[str, set[str]] = {}
+    for row in structures_rows:
+        structure_id = str(row.get("row_id") or "").strip()
+        linked = {
+            item.strip()
+            for item in re.split(r"[;,]", str(row.get("molecule_row_ids") or ""))
+            if item.strip()
+        }
+        if structure_id:
+            structure_to_molecules[structure_id] = linked
+
+    view: list[dict] = []
+    for raw in molecules:
+        row = dict(raw)
+        row_id = str(row.get("row_id") or "").strip()
+        structure_id = str(row.get("structure_row_id") or "").strip()
+        edited = any(
+            key == row_id
+            or key == structure_id
+            or row_id in linked
+            for key, linked in (
+                (override_key, structure_to_molecules.get(override_key, set()))
+                for override_key in overrides
+            )
+        )
+        row["label_edited"] = bool(edited)
+        row["label_editable"] = True
+        view.append(row)
+    return view
+
+
+def build_output_views(
+    candidate_rows: list[dict],
+    molecule_rows: list[dict],
+    relevance_rows: list[dict],
+    coverage_rows: list[dict],
+    condition_rows: list[dict] | None = None,
+    structure_rows: list[dict] | None = None,
+) -> dict[str, list[dict]]:
+    """Apply manual structure overrides and link IDs across all six tables."""
+    raw_structures = [
+        {name: str(row.get(name, "") or "") for name in structures.STRUCTURE_FIELDS}
+        for row in (structure_rows or [])
+    ]
+    overlaid = structures.apply_structure_overrides(
+        raw_structures,
+        _STRUCTURE_OVERRIDES_PATH,
+        resolver=_structure_resolver(),
+        download_images=True,
+    )
+    molecules, candidates, conditions, linked_structures = (
+        structures.sync_structure_to_tables(
+            overlaid,
+            molecule_rows,
+            candidate_rows,
+            condition_rows or [],
+        )
+    )
+    candidates_view = apply_candidate_reviews(candidates)
+    molecules_view = _flag_molecule_edits(molecules, linked_structures)
+    override_keys = set(_load_structure_override_map())
+    for row in linked_structures:
+        row["label_editable"] = True
+        row_id = str(row.get("row_id") or "").strip()
+        linked_ids = {
+            item.strip()
+            for item in re.split(r"[;,]", str(row.get("molecule_row_ids") or ""))
+            if item.strip()
+        }
+        row["label_edited"] = row_id in override_keys or bool(
+            linked_ids & override_keys
+        )
+    return {
+        "candidates": candidates_view,
+        "molecules": molecules_view,
+        "conditions": conditions,
+        "structures": linked_structures,
+        "relevance": [dict(row) for row in relevance_rows],
+        "coverage": [dict(row) for row in coverage_rows],
+    }
+
+
 def write_all_outputs(
     candidate_rows: list[dict],
     molecule_rows: list[dict],
     relevance_rows: list[dict],
     coverage_rows: list[dict],
-) -> None:
-    """套用人工覆盖后，写出候选 CSV、分子 CSV、相关性 CSV 与 Excel。"""
-    cand_objs = [
-        agent1.Candidate(**_candidate_kwargs(row))
-        for row in apply_candidate_reviews(candidate_rows)
-    ]
+    condition_rows: list[dict] | None = None,
+    structure_rows: list[dict] | None = None,
+) -> dict[str, list[dict]]:
+    """套用人工覆盖后，写出六张 CSV、覆盖率与七页 Excel。"""
+    views = build_output_views(
+        candidate_rows,
+        molecule_rows,
+        relevance_rows,
+        coverage_rows,
+        condition_rows,
+        structure_rows,
+    )
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
-    with (OUTPUTS_DIR / "conductance_candidates.csv").open(
-        "w", encoding="utf-8-sig", newline=""
-    ) as handle:
-        writer = csv.DictWriter(handle, fieldnames=agent1.FIELDNAMES)
-        writer.writeheader()
-        writer.writerows([asdict(obj) for obj in cand_objs])
-
-    mol_objs = [
-        agent1.MoleculeRow(**_molecule_kwargs(row))
-        for row in apply_label_overrides(molecule_rows)
-    ]
-    agent1.write_molecules(mol_objs, OUTPUTS_DIR / "molecule_conductance.csv")
-
-    rel_objs = [agent1.PaperRelevance(**row) for row in relevance_rows] if relevance_rows else None
-    if rel_objs is not None:
-        agent1.write_relevance(rel_objs, OUTPUTS_DIR / "paper_relevance.csv")
-    if coverage_rows:
-        agent1.write_coverage(coverage_rows, OUTPUTS_DIR / "coverage.csv")
+    agent1.write_csv(
+        views["candidates"], OUTPUTS_DIR / "conductance_candidates.csv"
+    )
+    agent1.write_molecules(
+        views["molecules"], OUTPUTS_DIR / "molecule_conductance.csv"
+    )
+    agent1.write_conditions(
+        views["conditions"], OUTPUTS_DIR / "value_conditions.csv"
+    )
+    structures.write_structures(
+        views["structures"], OUTPUTS_DIR / "molecule_structures.csv"
+    )
+    if views["relevance"]:
+        agent1.write_relevance(
+            views["relevance"], OUTPUTS_DIR / "paper_relevance.csv"
+        )
+    if views["coverage"]:
+        agent1.write_coverage(views["coverage"], OUTPUTS_DIR / "coverage.csv")
     try:
         agent1.write_xlsx(
-            cand_objs,
+            views["candidates"],
             OUTPUTS_DIR / "conductance_candidates.xlsx",
-            relevance=rel_objs,
-            molecules=mol_objs,
-            coverage=coverage_rows or None,
+            relevance=views["relevance"] or None,
+            molecules=views["molecules"] or None,
+            coverage=views["coverage"] or None,
+            conditions=views["conditions"],
+            structures=views["structures"],
         )
     except Exception:  # noqa: BLE001 - Excel 是附加产物，失败不应阻断覆盖
         pass
+    return views
 
 
-def rebuild_outputs() -> tuple[list[dict], list[dict]]:
-    """应用所有人工覆盖后重写全部产物，返回 (候选视图, 分子视图)。"""
+def _raw_run_tables() -> dict[str, list[dict]]:
     with _RUN_LOCK:
         candidates = list(_LAST_RUN.get("candidates") or [])
         molecules = list(_LAST_RUN.get("molecules") or [])
+        conditions = list(_LAST_RUN.get("conditions") or [])
+        structures_rows = list(_LAST_RUN.get("structures") or [])
         relevance = list(_LAST_RUN.get("relevance") or [])
         coverage = list(_LAST_RUN.get("coverage") or [])
     if not candidates:
         candidates = read_candidates_csv()
     if not molecules:
         molecules = read_molecules_csv()
+    if not conditions:
+        conditions = read_conditions_csv()
+    if not structures_rows:
+        structures_rows = read_structures_csv()
     if not relevance:
         relevance = read_relevance_csv()
     if not coverage:
         coverage = read_coverage()
-    write_all_outputs(candidates, molecules, relevance, coverage)
-    return apply_candidate_reviews(candidates), apply_label_overrides(molecules)
+    return {
+        "candidates": candidates,
+        "molecules": molecules,
+        "conditions": conditions,
+        "structures": structures_rows,
+        "relevance": relevance,
+        "coverage": coverage,
+    }
+
+
+def rebuild_outputs() -> dict[str, list[dict]]:
+    """应用所有人工覆盖后重写全部产物，返回六张表的当前视图。"""
+    tables = _raw_run_tables()
+    return write_all_outputs(
+        tables["candidates"],
+        tables["molecules"],
+        tables["relevance"],
+        tables["coverage"],
+        tables["conditions"],
+        tables["structures"],
+    )
 
 def page_image(paper_id: str, page: int) -> Path | None:
     """把某一页 PDF 渲染成 PNG（带缓存）。"""
@@ -929,209 +1097,106 @@ def run_stream(pace: float):
         yield sse("fatal", {"message": f"papers/ 里没有 PDF：{PAPERS_DIR}"})
         return
 
-    all_candidates: list[dict[str, object]] = []
-    coverage_rows: list[dict[str, str]] = []
-    relevance_rows: list[agent1.PaperRelevance] = []
-    yield sse("start", {"papers": len(papers), "pace": pace})
+    events: queue.Queue[tuple[str, dict[str, object]]] = queue.Queue()
+    outcome: dict[str, object] = {}
 
-    for index, pdf_path in enumerate(papers, start=1):
+    def progress(event: str, payload: dict[str, object]) -> None:
+        events.put((event, payload))
+
+    def worker() -> None:
         try:
-            pages = agent1.extract_pdf_pages(pdf_path)
-        except RuntimeError as exc:
-            pages = []
-            yield sse("warn", {"file_name": pdf_path.name, "message": str(exc)})
-        metadata = agent1.metadata_for(pdf_path, pages, manifest)
-        yield sse(
-            "paper_start",
-            {
-                "index": index,
-                "total": len(papers),
-                "paper_id": metadata["paper_id"],
-                "file_name": pdf_path.name,
-                "title": metadata["title"],
-                "journal": metadata["journal"],
-                "year": metadata["year"],
-                "pages": len(pages),
-            },
-        )
+            resolver = _structure_resolver()
+            result = agent1.run_extraction_workflow(
+                pdf_dir=PAPERS_DIR,
+                manifest=manifest,
+                resolver=resolver,
+                download_images=resolver is not None,
+                progress=progress,
+            )
+            outcome["result"] = result
+        except BaseException as exc:  # noqa: BLE001 - forwarded through SSE
+            outcome["error"] = exc
+        finally:
+            events.put(("__end__", {}))
 
-        if not pages:
-            coverage_rows.append(
-                {
-                    "paper_id": metadata["paper_id"],
-                    "file_name": pdf_path.name,
-                    "pages": "0",
-                    "candidate_rows": "0",
-                    "status": "no_text_layer",
-                    "notes": "OCR required before rule-based extraction",
-                }
-            )
-            relevance_rows.append(
-                agent1.PaperRelevance(
-                    paper_id=metadata["paper_id"],
-                    file_name=pdf_path.name,
-                    doi=metadata["doi"],
-                    title=metadata["title"],
-                    journal=metadata["journal"],
-                    year=metadata["year"],
-                    pages=0,
-                    relevance="unrelated",
-                    relevance_score=0.0,
-                    notes="没有文本层，无法判断相关性；OCR 后重跑。",
-                )
-            )
-            yield sse(
-                "paper_done",
-                {
-                    "paper_id": metadata["paper_id"],
-                    "pages": 0,
-                    "candidates": 0,
-                    "status": "no_text_layer",
-                    "relevance": "unrelated",
-                },
-            )
-            continue
+    thread = threading.Thread(target=worker, name="agent1-extract", daemon=True)
+    thread.start()
 
-        # 第一步：判断这篇论文是否与分子电导相关。不相关则跳过数值提取。
-        relevance = agent1.judge_relevance(pages, metadata)
-        relevance_rows.append(relevance)
-        yield sse(
-            "relevance",
-            {
-                "paper_id": metadata["paper_id"],
-                "relevance": relevance.relevance,
-                "score": relevance.relevance_score,
-                "matched_signals": relevance.matched_signals,
-                "negative_signals": relevance.negative_signals,
-                "evidence_page": relevance.evidence_page,
-            },
-        )
-        if relevance.relevance == "unrelated":
-            coverage_rows.append(
-                {
-                    "paper_id": metadata["paper_id"],
-                    "file_name": pdf_path.name,
-                    "pages": str(len(pages)),
-                    "candidate_rows": "0",
-                    "status": "not_related_molecular_conductance",
-                    "notes": relevance.notes,
-                }
-            )
-            yield sse(
-                "paper_done",
-                {
-                    "paper_id": metadata["paper_id"],
-                    "pages": len(pages),
-                    "candidates": 0,
-                    "status": "skipped_unrelated",
-                    "relevance": "unrelated",
-                },
-            )
-            continue
-
-        # 逐页“阅读”：把每页开头的一小段正文推到前端，让阅读过程可见。
-        for page_index, page_text in enumerate(pages, start=1):
-            preview = agent1.clean_text(page_text)[:240]
-            yield sse(
-                "page",
-                {
-                    "paper_id": metadata["paper_id"],
-                    "page": page_index,
-                    "total_pages": len(pages),
-                    "chars": len(page_text),
-                    "preview": preview,
-                },
-            )
-            if pace:
-                time.sleep(pace)
-
-        found = agent1.find_candidates(pages, metadata)
-        by_page: dict[int, list[agent1.Candidate]] = {}
-        for candidate in found:
-            by_page.setdefault(candidate.page, []).append(candidate)
-        for page_index in range(1, len(pages) + 1):
-            hits = by_page.get(page_index, [])
-            if not hits:
-                continue
-            yield sse(
-                "hits",
-                {
-                    "paper_id": metadata["paper_id"],
-                    "page": page_index,
-                    "count": len(hits),
-                    "samples": [
-                        {
-                            "molecule_label": item.molecule_label,
-                            "conductance_as_reported": item.conductance_as_reported,
-                            "conductance_G0": item.conductance_G0,
-                            "reported_unit": item.reported_unit,
-                            "match_kind": item.match_kind,
-                            "confidence": item.confidence,
-                            "evidence_quote": item.evidence_quote[:200],
-                        }
-                        for item in hits[:4]
-                    ],
-                },
-            )
-            if pace:
-                time.sleep(pace)
-
-        for item in found:
-            all_candidates.append(asdict(item))
-
-        status = "ok" if found else "no_numeric_candidate_in_text"
-        notes = (
-            "candidate rows extracted from text"
-            if found
-            else "no numeric conductance value detected in text; check figures, tables, or Supporting Information"
-        )
-        if relevance.relevance == "borderline":
-            notes = f"{notes}（相关性: {relevance.relevance_score}）"
-        coverage_rows.append(
-            {
-                "paper_id": metadata["paper_id"],
-                "file_name": pdf_path.name,
-                "pages": str(len(pages)),
-                "candidate_rows": str(len(found)),
-                "status": status,
-                "notes": notes,
+    workflow_total = len(papers)
+    paper_index = 0
+    while True:
+        event, payload = events.get()
+        if event == "__end__":
+            break
+        if event == "start":
+            workflow_total = int(payload.get("papers") or workflow_total)
+        elif event == "paper_start":
+            paper_index += 1
+            payload = {
+                **payload,
+                "index": paper_index,
+                "total": workflow_total,
             }
-        )
-        yield sse(
-            "paper_done",
-            {
-                "paper_id": metadata["paper_id"],
-                "pages": len(pages),
-                "candidates": len(found),
-                "status": status,
-                "relevance": relevance.relevance,
-            },
-        )
+        yield sse(event, payload)
+        if event in {"page", "hits"} and pace:
+            time.sleep(pace)
 
-    objects = [agent1.Candidate(**row) for row in all_candidates]
-    molecules_raw = agent1.summarize_molecules(objects)
-    raw_mol_dicts = [asdict(item) for item in molecules_raw]
-    rel_dicts = [asdict(item) for item in relevance_rows]
-    # 先记录原始行（未套用人工覆盖），供后续手动命名/复核定位与重写。
+    thread.join()
+    error = outcome.get("error")
+    if error is not None:
+        message = str(error) or error.__class__.__name__
+        yield sse("fatal", {"message": f"提取失败：{message}"})
+        return
+
+    result = outcome.get("result")
+    if not isinstance(result, agent1.ExtractionResult):
+        yield sse("fatal", {"message": "提取工作流没有返回结果"})
+        return
+
+    # Keep the un-overridden tables so cancelling a manual edit can restore the
+    # original workflow data on the next rebuild.
     with _RUN_LOCK:
-        _LAST_RUN["candidates"] = all_candidates
-        _LAST_RUN["coverage"] = coverage_rows
-        _LAST_RUN["molecules"] = raw_mol_dicts
-        _LAST_RUN["relevance"] = rel_dicts
+        _LAST_RUN["candidates"] = list(result.candidates)
+        _LAST_RUN["conditions"] = list(result.conditions)
+        _LAST_RUN["coverage"] = list(result.coverage)
+        _LAST_RUN["molecules"] = list(result.molecules)
+        _LAST_RUN["relevance"] = list(result.relevance)
+        _LAST_RUN["structures"] = list(result.structures)
         _LAST_RUN["finished_at"] = time.time()
-    # 再叠加用户已保存的手动命名/复核结论，落到 CSV 与 Excel。
+
+    views: dict[str, list[dict]] = {
+        "candidates": list(result.candidates),
+        "molecules": list(result.molecules),
+        "conditions": list(result.conditions),
+        "structures": list(result.structures),
+        "relevance": list(result.relevance),
+        "coverage": list(result.coverage),
+    }
     try:
-        write_all_outputs(all_candidates, raw_mol_dicts, rel_dicts, coverage_rows)
+        views = write_all_outputs(
+            list(result.candidates),
+            list(result.molecules),
+            list(result.relevance),
+            list(result.coverage),
+            list(result.conditions),
+            list(result.structures),
+        )
     except Exception as exc:  # noqa: BLE001 - 落盘失败不应打断流式反馈
         yield sse("warn", {"file_name": "-", "message": f"写出结果失败：{exc}"})
 
     yield sse(
         "done",
         {
-            "papers": len(papers),
-            "candidates": len(all_candidates),
-            "molecules": len(raw_mol_dicts),
-            "related": sum(1 for item in relevance_rows if item.relevance != "unrelated"),
+            "papers": workflow_total,
+            "candidates": len(views["candidates"]),
+            "molecules": len(views["molecules"]),
+            "conditions": len(views["conditions"]),
+            "structures": len(views["structures"]),
+            "related": sum(
+                1
+                for item in views["relevance"]
+                if str(item.get("relevance") or "") != "unrelated"
+            ),
             "csv": "conductance_candidates.csv",
             "xlsx": "conductance_candidates.xlsx",
         },
@@ -1190,26 +1255,24 @@ class Handler(BaseHTTPRequestHandler):
 
         if route == "/api/candidates":
             with _RUN_LOCK:
-                candidates = list(_LAST_RUN["candidates"])  # type: ignore[arg-type]
-                coverage = list(_LAST_RUN["coverage"])  # type: ignore[arg-type]
-                molecules = list(_LAST_RUN["molecules"])  # type: ignore[arg-type]
-                relevance = list(_LAST_RUN["relevance"])  # type: ignore[arg-type]
                 finished = _LAST_RUN["finished_at"]
-            if not candidates:
-                candidates = read_candidates_csv()
-                coverage = read_coverage()
-            if not molecules:
-                molecules = read_molecules_csv()
-            if not relevance:
-                relevance = read_relevance_csv()
-            candidates = apply_candidate_reviews(candidates)
-            molecules = apply_label_overrides(molecules)
+            tables = _raw_run_tables()
+            views = build_output_views(
+                tables["candidates"],
+                tables["molecules"],
+                tables["relevance"],
+                tables["coverage"],
+                tables["conditions"],
+                tables["structures"],
+            )
             self._send_json(
                 {
-                    "candidates": candidates,
-                    "coverage": coverage,
-                    "molecules": molecules,
-                    "relevance": relevance,
+                    "candidates": views["candidates"],
+                    "molecules": views["molecules"],
+                    "conditions": views["conditions"],
+                    "structures": views["structures"],
+                    "coverage": views["coverage"],
+                    "relevance": views["relevance"],
                     "finished_at": finished,
                 }
             )
@@ -1241,6 +1304,8 @@ class Handler(BaseHTTPRequestHandler):
                 "xlsx": "conductance_candidates.xlsx",
                 "coverage": "coverage.csv",
                 "molecules": "molecule_conductance.csv",
+                "conditions": "value_conditions.csv",
+                "structures": "molecule_structures.csv",
                 "relevance": "paper_relevance.csv",
             }
             types = {
@@ -1248,6 +1313,8 @@ class Handler(BaseHTTPRequestHandler):
                 "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 "coverage": "text/csv; charset=utf-8",
                 "molecules": "text/csv; charset=utf-8",
+                "conditions": "text/csv; charset=utf-8",
+                "structures": "text/csv; charset=utf-8",
                 "relevance": "text/csv; charset=utf-8",
             }
             file_name = names.get(which, names["csv"])
@@ -1263,6 +1330,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
+            return
+
+        if route == "/api/structure-image":
+            cid = (query.get("cid") or [""])[0]
+            target = structure_image_path(cid)
+            if target is None:
+                self.send_error(404, "structure image not found")
+                return
+            self._send_file(target, "image/png")
             return
 
         if route == "/api/run":
@@ -1350,14 +1426,76 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "error": "缺少 row_id"}, status=400)
                 return
             with _OVERRIDE_LOCK:
-                overrides = _read_overrides(_LABEL_OVERRIDES_PATH)
+                tables = _raw_run_tables()
+                structure_key = ""
+                linked_ids = {row_id}
+                for row in tables["molecules"]:
+                    if str(row.get("row_id") or "").strip() == row_id:
+                        structure_key = str(row.get("structure_row_id") or "").strip()
+                        break
+                if not structure_key:
+                    for row in tables["structures"]:
+                        structure_id = str(row.get("row_id") or "").strip()
+                        molecule_ids = {
+                            item.strip()
+                            for item in re.split(
+                                r"[;,]", str(row.get("molecule_row_ids") or "")
+                            )
+                            if item.strip()
+                        }
+                        if structure_id == row_id or row_id in molecule_ids:
+                            structure_key = structure_id
+                            linked_ids.update(molecule_ids)
+                            break
+                structure_key = structure_key or row_id
+                linked_ids.add(structure_key)
+
+                try:
+                    raw_overrides = json.loads(
+                        _STRUCTURE_OVERRIDES_PATH.read_text(encoding="utf-8")
+                    )
+                except (OSError, ValueError):
+                    raw_overrides = {}
+                if not isinstance(raw_overrides, dict):
+                    raw_overrides = {}
+
                 if label:
-                    overrides[row_id] = label
+                    # Start from a clean name override: identifiers from the
+                    # previous chemical identity must never survive a rename.
+                    raw_overrides[structure_key] = {"molecule_label": label}
                 else:
-                    overrides.pop(row_id, None)
-                _write_overrides(_LABEL_OVERRIDES_PATH, overrides)
-                _, molecules = rebuild_outputs()
-            self._send_json({"ok": True, "molecules": molecules, "label": label})
+                    raw_overrides.pop(structure_key, None)
+                _STRUCTURE_OVERRIDES_PATH.parent.mkdir(
+                    parents=True, exist_ok=True
+                )
+                _STRUCTURE_OVERRIDES_PATH.write_text(
+                    json.dumps(raw_overrides, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
+
+                # Keep the legacy file from resurrecting an old label after a
+                # manual override is cleared or renamed.
+                legacy = _read_overrides(_LABEL_OVERRIDES_PATH)
+                if legacy:
+                    changed = False
+                    for identifier in linked_ids:
+                        if identifier in legacy:
+                            legacy.pop(identifier, None)
+                            changed = True
+                    if changed:
+                        _write_overrides(_LABEL_OVERRIDES_PATH, legacy)
+
+                views = rebuild_outputs()
+            self._send_json(
+                {
+                    "ok": True,
+                    "label": label,
+                    "molecules": views["molecules"],
+                    "candidates": views["candidates"],
+                    "conditions": views["conditions"],
+                    "structures": views["structures"],
+                }
+            )
             return
 
         if route == "/api/candidate-review":
@@ -1377,7 +1515,7 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     overrides[candidate_id] = status
                 _write_overrides(_REVIEW_OVERRIDES_PATH, overrides)
-                candidates, _ = rebuild_outputs()
+                candidates = rebuild_outputs()["candidates"]
             decision = next(
                 (row for row in candidates if row.get("candidate_id") == candidate_id), None
             )

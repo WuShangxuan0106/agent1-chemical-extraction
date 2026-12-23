@@ -10,13 +10,17 @@ const $ = (id) => document.getElementById(id);
 const state = {
   papers: [],
   candidates: [],
+  conditions: [],
   molecules: [],
+  structures: [],
   relevance: [],
   coverage: [],
   running: false,
   source: { paper: null, pages: [], index: 0 },
   filters: { query: "", onlyReview: false },
+  condFilters: { query: "" },
   molFilters: { query: "", onlyReview: false },
+  structFilters: { query: "" },
 };
 
 /* ------------------------- 小工具 ------------------------- */
@@ -465,7 +469,9 @@ async function finishRun(ok, message) {
   await loadCandidates();
   await loadPapers();
   renderTable();
+  renderConditions();
   renderMolecules();
+  renderStructures();
   renderRelevance();
   updateMetrics();
 }
@@ -477,7 +483,9 @@ async function loadCandidates() {
     const res = await fetch("/api/candidates");
     const data = await res.json();
     state.candidates = data.candidates || [];
+    state.conditions = data.conditions || [];
     state.molecules = data.molecules || [];
+    state.structures = data.structures || [];
     state.relevance = data.relevance || [];
     state.coverage = data.coverage || [];
     return true;
@@ -499,6 +507,23 @@ function rowMatches(row) {
     row.title,
     row.molecule_label,
     row.molecule_name,
+    row.standard_name,
+    row.configuration_or_state,
+    row.condition_summary,
+    row.condition_evidence,
+    row.condition_binding,
+    row.concentration,
+    row.bias_voltage,
+    row.electrode_potential,
+    row.solvent,
+    row.temperature,
+    row.environment,
+    row.light_exposure,
+    row.series_resistor,
+    row.pubchem_cid,
+    row.smiles,
+    row.inchi_key,
+    row.structure_source,
     row.conductance_as_reported,
     row.conductance_G0,
     row.match_kind,
@@ -608,6 +633,23 @@ function moleculeMatches(row) {
     row.title,
     row.molecule_label,
     row.molecule_name,
+    row.standard_name,
+    row.configuration_or_state,
+    row.condition_summary,
+    row.condition_evidence,
+    row.condition_binding,
+    row.concentration,
+    row.bias_voltage,
+    row.electrode_potential,
+    row.solvent,
+    row.temperature,
+    row.environment,
+    row.light_exposure,
+    row.series_resistor,
+    row.pubchem_cid,
+    row.smiles,
+    row.inchi_key,
+    row.structure_source,
     row.conductance_as_reported,
     row.conductance_G0,
     row.all_values_G0,
@@ -660,7 +702,7 @@ function renderMolecules() {
           <td class="num">${esc(reportedValue(row.conductance_as_reported, row.reported_unit))}</td>
           <td class="num">${esc(dash(row.n_measurements))}</td>
           <td class="num">${esc(dash(row.n_distinct_values))}</td>
-          <td>${review}</td>
+          <td class="review-cell">${review}</td>
         </tr>`;
     })
     .join("");
@@ -713,13 +755,220 @@ async function submitMoleculeLabel(rowId, value, cell) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) throw new Error(data.error || `保存失败（${res.status}）`);
     state.molecules = data.molecules || state.molecules;
+    state.candidates = data.candidates || state.candidates;
+    state.conditions = data.conditions || state.conditions;
+    state.structures = data.structures || state.structures;
+    renderTable();
     renderMolecules();
+    renderConditions();
+    renderStructures();
   } catch (err) {
     if (status) {
       status.textContent = err.message || "保存失败";
       status.className = "mol-label-status is-error";
     }
   }
+}
+
+/* ------------------------- 逐值实验条件 ------------------------- */
+
+function searchableText(row, fields) {
+  return fields
+    .map((field) => (row[field] == null ? "" : String(row[field])))
+    .join(" ")
+    .toLowerCase();
+}
+
+function conditionMatches(row) {
+  const q = state.condFilters.query.trim().toLowerCase();
+  if (!q) return true;
+  return searchableText(row, [
+    "paper_id",
+    "file_name",
+    "title",
+    "journal",
+    "year",
+    "molecule_label",
+    "standard_name",
+    "conductance_as_reported",
+    "reported_unit",
+    "conductance_G0",
+    "configuration_or_state",
+    "condition_summary",
+    "condition_evidence",
+    "condition_binding",
+    "measurement_method",
+    "electrode",
+    "solvent",
+    "concentration",
+    "bias_voltage",
+    "electrode_potential",
+    "temperature",
+    "sample_size",
+    "environment",
+    "light_exposure",
+    "series_resistor",
+    "anchor_group",
+    "evidence_quote",
+  ]).includes(q);
+}
+
+function renderConditions() {
+  const body = $("condition-body");
+  if (!body) return;
+  if (!state.conditions.length) {
+    body.innerHTML = `<tr><td colspan="10" class="empty-hint">还没有逐值条件数据，先运行一次自动阅读。</td></tr>`;
+    return;
+  }
+  const rows = state.conditions.filter(conditionMatches);
+  if (!rows.length) {
+    body.innerHTML = `<tr><td colspan="10" class="empty-hint">没有符合筛选条件的实验条件记录。</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows
+    .map((row, index) => {
+      const standard =
+        row.standard_name && row.standard_name !== row.molecule_label
+          ? `<span class="cell-sub" title="${esc(row.standard_name)}">${esc(row.standard_name)}</span>`
+          : "";
+      const g0 = row.conductance_G0
+        ? `<span class="cell-sub">G/G₀ ${esc(row.conductance_G0)}</span>`
+        : "";
+      return `
+        <tr data-index="${index}">
+          <td><span title="${esc(row.title || row.file_name)}">${esc(row.paper_id)}</span></td>
+          <td><span class="cell-main">${dash(row.molecule_label)}</span>${standard}</td>
+          <td class="num">
+            <span class="cell-main">${esc(reportedValue(row.conductance_as_reported, row.reported_unit))}</span>
+            ${g0}
+          </td>
+          <td class="cell-summary" title="${esc(row.condition_summary || "")}">${dash(row.condition_summary)}</td>
+          <td>${dash(row.configuration_or_state)}</td>
+          <td>${dash(row.concentration)}</td>
+          <td>${dash(row.bias_voltage)}</td>
+          <td>${dash(row.solvent)}</td>
+          <td>${dash(row.temperature)}</td>
+          <td><span class="tag">${dash(row.condition_binding)}</span></td>
+        </tr>`;
+    })
+    .join("");
+  body.querySelectorAll("tr[data-index]").forEach((tr) => {
+    tr.addEventListener("click", () => {
+      const row = rows[Number(tr.dataset.index)];
+      if (row) openDrawer(row);
+    });
+  });
+}
+
+/* ------------------------- 分子结构 ------------------------- */
+
+const STRUCTURE_SOURCE_LABEL = {
+  pubchem: "PubChem",
+  si_name: "SI 命名",
+  paper_name: "论文命名",
+  manual_override: "人工覆盖",
+  unresolved: "未解析",
+};
+
+function structureMatches(row) {
+  const q = state.structFilters.query.trim().toLowerCase();
+  if (!q) return true;
+  return searchableText(row, [
+    "paper_id",
+    "file_name",
+    "title",
+    "journal",
+    "year",
+    "molecule_label",
+    "molecule_name",
+    "standard_name",
+    "configuration_or_state",
+    "condition_summary",
+    "pubchem_cid",
+    "smiles",
+    "inchi_key",
+    "structure_source",
+  ]).includes(q);
+}
+
+function linkedMoleculeRowId(row) {
+  const linked = String(row.molecule_row_ids || "")
+    .split(/[;,]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return linked[0] || String(row.row_id || "");
+}
+
+function structureImageMarkup(row) {
+  if (!row.pubchem_cid || !row.structure_image) {
+    return `<div class="structure-thumb is-empty"><span class="structure-missing">无结构图</span></div>`;
+  }
+  const url = `/api/structure-image?cid=${encodeURIComponent(row.pubchem_cid)}`;
+  return `
+    <div class="structure-thumb">
+      <img src="${url}" alt="${esc(row.standard_name || row.molecule_label || "分子结构")}"
+        loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" />
+      <span class="structure-missing" hidden>无结构图</span>
+    </div>`;
+}
+
+function renderStructures() {
+  const body = $("structure-body");
+  if (!body) return;
+  if (!state.structures.length) {
+    body.innerHTML = `<tr><td colspan="9" class="empty-hint">还没有分子结构数据，先运行一次自动阅读。</td></tr>`;
+    return;
+  }
+  const rows = state.structures.filter(structureMatches);
+  if (!rows.length) {
+    body.innerHTML = `<tr><td colspan="9" class="empty-hint">没有符合筛选条件的分子结构。</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows
+    .map((row, index) => {
+      const source = STRUCTURE_SOURCE_LABEL[row.structure_source] || row.structure_source || "—";
+      const cid = row.pubchem_cid
+        ? `<a class="pubchem-link" href="https://pubchem.ncbi.nlm.nih.gov/compound/${encodeURIComponent(row.pubchem_cid)}"
+             target="_blank" rel="noopener">${esc(row.pubchem_cid)}</a>`
+        : "—";
+      const edited = row.label_edited ? `<span class="label-edited">已手动命名</span>` : "";
+      return `
+        <tr data-index="${index}">
+          <td><span title="${esc(row.title || row.file_name)}">${esc(row.paper_id)}</span></td>
+          <td class="mol-label-cell">
+            <div class="mol-label-field">
+              <input class="mol-label-input" type="text" maxlength="60"
+                data-row-id="${esc(linkedMoleculeRowId(row))}"
+                value="${esc(row.molecule_label || "")}"
+                placeholder="未标注 · 手动命名"
+                aria-label="分子标号" />
+              <button class="mol-save" type="button" data-row-id="${esc(linkedMoleculeRowId(row))}"
+                title="保存名称并重新解析结构" aria-label="保存名称并重新解析结构">
+                <i data-lucide="check" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span class="mol-label-status" role="status" aria-live="polite"></span>
+            ${edited}
+          </td>
+          <td class="cell-name" title="${esc(row.standard_name || "")}">${dash(row.standard_name)}</td>
+          <td class="cell-name" title="${esc(row.molecule_name || "")}">${dash(row.molecule_name)}</td>
+          <td class="num">${cid}</td>
+          <td class="cell-code" title="${esc(row.smiles || "")}">${dash(row.smiles)}</td>
+          <td class="cell-code" title="${esc(row.inchi_key || "")}">${dash(row.inchi_key)}</td>
+          <td><span class="tag">${esc(source)}</span></td>
+          <td>${structureImageMarkup(row)}</td>
+        </tr>`;
+    })
+    .join("");
+  body.querySelectorAll("tr[data-index]").forEach((tr) => {
+    tr.addEventListener("click", (ev) => {
+      if (ev.target.closest(".mol-label-cell, a")) return;
+      const row = rows[Number(tr.dataset.index)];
+      if (row) openDrawer(row);
+    });
+  });
+  bindMoleculeEditors(body);
+  refreshIcons(body);
 }
 
 const RELEVANCE_LABEL = {
@@ -781,9 +1030,26 @@ function openDrawer(row) {
     fact("图 / 表", row.figure_table),
     fact("分子标号", row.molecule_label),
     fact("分子名称", row.molecule_name),
+    fact("标准名称", row.standard_name),
+    fact("构型 / 状态", row.configuration_or_state),
+    fact("实验条件摘要", row.condition_summary),
+    fact("条件绑定来源", row.condition_binding),
+    fact("条件证据", row.condition_evidence),
     fact("测量方法", row.measurement_method),
     fact("电极", row.electrode),
     fact("锚定基", row.anchor_group),
+    fact("浓度", row.concentration),
+    fact("偏压", row.bias_voltage),
+    fact("电极电位", row.electrode_potential),
+    fact("溶剂", row.solvent),
+    fact("温度", row.temperature),
+    fact("环境", row.environment),
+    fact("光照条件", row.light_exposure),
+    fact("串联电阻", row.series_resistor),
+    fact("PubChem CID", row.pubchem_cid),
+    fact("SMILES", row.smiles),
+    fact("InChIKey", row.inchi_key),
+    fact("结构来源", row.structure_source),
     fact("原文数值", reportedValue(row.conductance_as_reported, row.reported_unit)),
     fact("换算 G/G₀", row.conductance_G0),
     fact("log10(G/G₀)", row.log10_G_G0),
@@ -804,8 +1070,11 @@ function openDrawer(row) {
     .join("");
 
   const img = $("drawer-image");
+  const hasStructureImage = row.pubchem_cid && row.structure_image;
   if (row.page && row.paper_id) {
     img.innerHTML = `<img src="/api/page-image?paper=${encodeURIComponent(row.paper_id)}&page=${encodeURIComponent(row.page)}" alt="第 ${esc(row.page)} 页" />`;
+  } else if (hasStructureImage) {
+    img.innerHTML = structureImageMarkup(row);
   } else {
     img.innerHTML = `<div class="thumb-placeholder">页面预览</div>`;
   }
@@ -828,7 +1097,7 @@ async function openPaper(paperId) {
   switchTab("source");
   markActivePaper(paperId);
   // 移动端是单列布局：文献库在上、原文面板在下，切换后把面板滚入视野。
-  if (window.matchMedia("(max-width: 900px)").matches) {
+  if (window.matchMedia("(max-width: 840px)").matches) {
     window.setTimeout(() => {
       $("panel-source").scrollIntoView({ behavior: "smooth", block: "start" });
     }, 60);
@@ -878,7 +1147,7 @@ function stepPage(delta) {
 
 /* ------------------------- 标签页 ------------------------- */
 
-const TABS = ["read", "data", "molecules", "source"];
+const TABS = ["read", "data", "conditions", "molecules", "structures", "source"];
 
 function switchTab(name) {
   if (!TABS.includes(name)) return;
@@ -896,7 +1165,9 @@ function bindEvents() {
   $("run-btn").addEventListener("click", startRun);
   $("tab-read").addEventListener("click", () => switchTab("read"));
   $("tab-data").addEventListener("click", () => switchTab("data"));
+  $("tab-conditions").addEventListener("click", () => switchTab("conditions"));
   $("tab-molecules").addEventListener("click", () => switchTab("molecules"));
+  $("tab-structures").addEventListener("click", () => switchTab("structures"));
   $("tab-source").addEventListener("click", () => switchTab("source"));
 
   $("upload-btn").addEventListener("click", () => $("file-input").click());
@@ -920,6 +1191,10 @@ function bindEvents() {
     state.filters.onlyReview = event.target.checked;
     renderTable();
   });
+  $("cond-search").addEventListener("input", (event) => {
+    state.condFilters.query = event.target.value;
+    renderConditions();
+  });
   $("mol-search").addEventListener("input", (event) => {
     state.molFilters.query = event.target.value;
     renderMolecules();
@@ -927,6 +1202,10 @@ function bindEvents() {
   $("mol-only-review").addEventListener("change", (event) => {
     state.molFilters.onlyReview = event.target.checked;
     renderMolecules();
+  });
+  $("struct-search").addEventListener("input", (event) => {
+    state.structFilters.query = event.target.value;
+    renderStructures();
   });
 
   $("drawer-close").addEventListener("click", closeDrawer);
@@ -948,7 +1227,9 @@ async function init() {
   await loadPapers();
   await loadCandidates();
   renderTable();
+  renderConditions();
   renderMolecules();
+  renderStructures();
   renderRelevance();
   updateMetrics();
   setProgress(0);

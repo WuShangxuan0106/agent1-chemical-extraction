@@ -4,15 +4,19 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import agent1  # noqa: E402
 from agent1 import (  # noqa: E402
     COVERAGE_FIELDS,
     MOLECULE_FIELDNAMES,
     RELEVANCE_FIELDNAMES,
     Candidate,
     G0_MICROSIEMENS,
+    MoleculeRow,
+    build_condition_rows,
     convert_to_g0,
     find_candidates,
     guess_molecule_label,
@@ -142,6 +146,16 @@ class CandidateTests(unittest.TestCase):
         candidates = find_candidates(pages, self.METADATA)
         self.assertEqual(candidates, [])
 
+    def test_shared_unit_range_creates_a_span_for_each_value(self):
+        spans = agent1._conductance_value_spans("between 10-4 and 10-5\nG0")
+        self.assertEqual(len(spans), 2)
+        fragments = [
+            " ".join("between 10-4 and 10-5\nG0"[start:end].split())
+            for start, end in spans
+        ]
+        self.assertIn("10-4", fragments[0])
+        self.assertIn("10-5 G0", fragments[1])
+
     def test_figure_axis_log_label_is_not_a_candidate(self):
         pages = [
             "Figure 3. Experimental 1D logarithmic conductance histogram "
@@ -149,6 +163,413 @@ class CandidateTests(unittest.TestCase):
         ]
         candidates = find_candidates(pages, self.METADATA)
         self.assertEqual(candidates, [])
+
+
+class ConditionBindingTests(unittest.TestCase):
+    METADATA = {
+        "paper_id": "p",
+        "file_name": "p.pdf",
+        "doi": "",
+        "title": "Demo",
+        "journal": "Chem. Sci.",
+        "year": "2024",
+    }
+
+    def test_shared_prefix_conditions_apply_to_each_value(self):
+        candidates = find_candidates(
+            [
+                "At a bias voltage of 0.1 V and 298 K in TCB, compound 1 shows "
+                "1.2 × 10^-4 G0 and compound 2 shows 2.3 × 10^-4 G0."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        self.assertEqual(
+            sorted(float(item.conductance_G0) for item in candidates),
+            [0.00012, 0.00023],
+        )
+        for item in candidates:
+            self.assertEqual(item.bias_voltage, "0.1 V")
+            self.assertEqual(item.temperature, "298 K")
+            self.assertEqual(item.solvent, "1,2,4-trichlorobenzene")
+            self.assertEqual(item.condition_binding, "same_sentence")
+
+    def test_table_rows_bind_their_own_conditions(self):
+        candidates = find_candidates(
+            [
+                "1    1.2 × 10^-4 G0    0.1 V    TCB\n"
+                "2    2.3 × 10^-4 G0    0.5 V    water"
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        observed = {
+            round(float(item.conductance_G0), 6): (
+                item.condition_binding,
+                item.bias_voltage,
+                item.solvent,
+            )
+            for item in candidates
+        }
+        self.assertEqual(
+            observed,
+            {
+                0.00012: ("table_row", "0.1 V", "1,2,4-trichlorobenzene"),
+                0.00023: ("table_row", "0.5 V", "water"),
+            },
+        )
+
+    def test_caption_entries_keep_per_molecule_defaults(self):
+        candidates = find_candidates(
+            [
+                "Figure 1. Conductance measurements in TCB; "
+                "1: 1.2 × 10^-4 G0 at a bias of 0.1 V; "
+                "2: 2.3 × 10^-4 G0 at a bias of 0.5 V."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        observed = {
+            item.molecule_label: (
+                item.condition_binding,
+                item.bias_voltage,
+                item.solvent,
+            )
+            for item in candidates
+        }
+        self.assertEqual(
+            observed,
+            {
+                "1": ("figure_entry", "0.1 V", "1,2,4-trichlorobenzene"),
+                "2": ("figure_entry", "0.5 V", "1,2,4-trichlorobenzene"),
+            },
+        )
+
+    def test_local_parentheticals_are_isolated_between_values(self):
+        candidates = find_candidates(
+            [
+                "Compound 1 gives 1.2 × 10^-4 G0 (0.1 V, TCB), whereas "
+                "compound 2 gives 2.3 × 10^-4 G0 (0.5 V, water)."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        observed = {
+            item.molecule_label: (item.bias_voltage, item.solvent)
+            for item in candidates
+        }
+        self.assertEqual(
+            observed,
+            {
+                "1": ("0.1 V", "1,2,4-trichlorobenzene"),
+                "2": ("0.5 V", "water"),
+            },
+        )
+
+    def test_range_suffix_conditions_apply_to_both_endpoints(self):
+        candidates = find_candidates(
+            [
+                "From 1.2 × 10^-4 G0 to 3.4 × 10^-4 G0 "
+                "at a bias of 0.1 V in TCB."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        for item in candidates:
+            self.assertEqual(item.bias_voltage, "0.1 V")
+            self.assertEqual(item.solvent, "1,2,4-trichlorobenzene")
+
+    def test_equivalent_g0_and_ns_keeps_one_g0_measurement(self):
+        candidates = find_candidates(
+            [
+                "The conductance was 10^-4 G0 (7.748 nS), measured "
+                "at a bias of 0.1 V in TCB."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 1)
+        candidate = candidates[0]
+        self.assertAlmostEqual(float(candidate.conductance_G0), 1e-4, places=10)
+        self.assertEqual(candidate.reported_unit, "G0")
+        self.assertEqual(candidate.bias_voltage, "0.1 V")
+        self.assertEqual(candidate.solvent, "1,2,4-trichlorobenzene")
+
+    def test_independent_repeat_measurements_remain_separate(self):
+        candidates = find_candidates(
+            [
+                "Repeated junction measurements gave 10^-4 G0 at a bias of 0.1 V "
+                "in TCB and 10^-4 G0 at a bias of 0.2 V in water."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        observed = sorted(
+            (item.bias_voltage, item.solvent)
+            for item in candidates
+        )
+        self.assertEqual(
+            observed,
+            [
+                ("0.1 V", "1,2,4-trichlorobenzene"),
+                ("0.2 V", "water"),
+            ],
+        )
+
+    def test_pdf_line_wraps_do_not_split_a_value_from_its_conditions(self):
+        candidates = find_candidates(
+            [
+                "As shown in Fig. 2e, the individual conductance traces "
+                "characterized at a 0.1 V\nbias show conductance plateaus "
+                "(blue traces) between 10-4 and 10-5\nG0 (G0 is the quantum "
+                "conductance, which equals 77.5 \u03bcS)25. After increasing the "
+                "bias to a moderate 0.6 V, we observe another plateau with a "
+                "higher conductance value between 10-2 and 10-3 G0 (red traces)."
+            ],
+            self.METADATA,
+        )
+        low_bias = [
+            item for item in candidates
+            if item.conductance_G0
+            and math.isclose(float(item.conductance_G0), 1e-5, rel_tol=1e-5)
+        ]
+        high_bias = [
+            item for item in candidates
+            if item.conductance_G0
+            and math.isclose(float(item.conductance_G0), 1e-3, rel_tol=1e-5)
+        ]
+        self.assertEqual(len(low_bias), 1)
+        self.assertEqual(len(high_bias), 1)
+        self.assertEqual(low_bias[0].bias_voltage, "0.1 V")
+        self.assertEqual(high_bias[0].bias_voltage, "0.6 V")
+
+    def test_range_endpoints_keep_their_own_postposed_conditions_and_label(self):
+        candidates = find_candidates(
+            [
+                "To further investigate the role of DQI in the electrochemical "
+                "gated charge transport, we studied the conductance of "
+                "2,5-TP-SAc without DQI (see Supplementary Fig. 5 for details), "
+                "which increases by only 8 times from 10-3.8\u00b10.07 G0 at "
+                "-0.6 V to 10-2.9\u00b10.02 G0 at 1.3 V, indicating that "
+                "2,4-TP-SAc junctions with DQI provides more than one order of "
+                "magnitude higher conductance tuning than that of the "
+                "2,5-TP-SAc junctions without DQI."
+            ],
+            self.METADATA,
+        )
+        observed = {
+            round(math.log10(float(item.conductance_G0)), 1): (
+                item.molecule_label,
+                item.bias_voltage,
+            )
+            for item in candidates
+        }
+        self.assertEqual(
+            observed,
+            {
+                -3.8: ("2,5-TP-SAc", "-0.6 V"),
+                -2.9: ("2,5-TP-SAc", "1.3 V"),
+            },
+        )
+
+    def test_trailing_for_molecule_applies_to_the_whole_coordinated_list(self):
+        candidates = find_candidates(
+            [
+                "The most probable conductance from the slopes of "
+                "current/conductance-voltage traces are determined to be "
+                "10-4.9\u00b10.4 G0 at -0.6 V, 10-5.0\u00b10.5 G0 at -0.4 V, "
+                "10-4.4\u00b10.5 G0 at 0.6 V, and 10-3.5\u00b10.5 G0 at 1.0 V "
+                "for 2,4-TP-SAc, which agrees well with the conductance "
+                "measurement at fixed bias voltage."
+            ],
+            self.METADATA,
+        )
+        observed = {
+            round(math.log10(float(item.conductance_G0)), 1): (
+                item.molecule_label,
+                item.bias_voltage,
+            )
+            for item in candidates
+        }
+        self.assertEqual(
+            observed,
+            {
+                -4.9: ("2,4-TP-SAc", "-0.6 V"),
+                -5.0: ("2,4-TP-SAc", "-0.4 V"),
+                -4.4: ("2,4-TP-SAc", "0.6 V"),
+                -3.5: ("2,4-TP-SAc", "1.0 V"),
+            },
+        )
+
+    def test_later_narrative_bias_does_not_override_the_value_condition(self):
+        candidates = find_candidates(
+            [
+                "During the break junction process with a 0.1 V bias applied, "
+                "once we observed conductance plateaus formed between 10-4 and "
+                "10-5 G0, we stopped the movement of the gold tip and scanned "
+                "the bias between -1 and +1 V."
+            ],
+            self.METADATA,
+        )
+        matched = [
+            item for item in candidates
+            if item.conductance_G0
+            and math.isclose(float(item.conductance_G0), 1e-5, rel_tol=1e-5)
+        ]
+        self.assertEqual(len(matched), 1)
+        self.assertEqual(matched[0].bias_voltage, "0.1 V")
+
+    def test_shared_prefix_bias_applies_to_each_float_in_a_list(self):
+        candidates = find_candidates(
+            [
+                "When the bias is between 0.5 and 0.7 V, the conductance "
+                "traces are clustered into two clusters, showing two clear "
+                "molecular peaks located at approximately 10-4.5 and 10-2.8 "
+                "G0 in the corresponding 1D conductance histograms."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 2)
+        for item in candidates:
+            self.assertEqual(item.bias_voltage, "0.5 and 0.7 V")
+
+    def test_paper_methods_remain_separate_from_local_condition_summary(self):
+        candidates = find_candidates(
+            [
+                "Compound 1 shows 10^-4 G0 at a bias of 0.1 V in TCB. "
+                "All conductance measurements were performed using STM-BJ "
+                "with Au electrodes in TCB."
+            ],
+            self.METADATA,
+        )
+        self.assertEqual(len(candidates), 1)
+        candidate = candidates[0]
+        self.assertEqual(candidate.bias_voltage, "0.1 V")
+        self.assertEqual(candidate.measurement_method, "STM-BJ")
+        self.assertEqual(candidate.electrode, "Au")
+        self.assertEqual(
+            candidate.condition_summary,
+            "solvent=1,2,4-trichlorobenzene; bias_voltage=0.1 V",
+        )
+        self.assertEqual(
+            candidate.condition_binding,
+            "same_sentence+paper_methods",
+        )
+
+
+class ConditionTableTests(unittest.TestCase):
+    def test_only_valid_values_get_one_linked_condition_each(self):
+        candidates = [
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                candidate_id="c1",
+                molecule_label="1",
+                standard_name="1,4-benzenedithiol",
+                conductance_G0="0.0001",
+                bias_voltage="0.1 V",
+                solvent="TCB",
+                structure_row_id="p#S-one",
+            ),
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                candidate_id="c2",
+                molecule_label="1",
+                standard_name="1,4-benzenedithiol",
+                conductance_G0="2.000000e-04",
+                bias_voltage="0.5 V",
+                solvent="water",
+                structure_row_id="p#S-one",
+            ),
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                candidate_id="zero",
+                molecule_label="misc",
+                conductance_G0="0",
+            ),
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                candidate_id="blank",
+                molecule_label="misc",
+                conductance_G0="",
+            ),
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                candidate_id="bad",
+                molecule_label="misc",
+                conductance_G0="not-a-number",
+            ),
+        ]
+        molecule = MoleculeRow(
+            paper_id="p",
+            file_name="p.pdf",
+            row_id="p#0",
+            molecule_label="1",
+            candidate_ids="c1; c2",
+            structure_row_id="p#S-one",
+        )
+
+        conditions = build_condition_rows(candidates, [molecule])
+
+        self.assertEqual(len(conditions), 2)
+        self.assertEqual(
+            [row.condition_id for row in conditions],
+            ["cond-c1", "cond-c2"],
+        )
+        self.assertEqual(
+            [row.candidate_id for row in conditions],
+            ["c1", "c2"],
+        )
+        for row in conditions:
+            self.assertEqual(row.condition_id, f"cond-{row.candidate_id}")
+            self.assertEqual(row.molecule_row_id, "p#0")
+            self.assertEqual(row.structure_row_id, "p#S-one")
+        self.assertEqual(
+            [(row.bias_voltage, row.solvent) for row in conditions],
+            [("0.1 V", "TCB"), ("0.5 V", "water")],
+        )
+        self.assertEqual(candidates[0].condition_id, "cond-c1")
+        self.assertEqual(candidates[1].condition_id, "cond-c2")
+        self.assertEqual(molecule.condition_ids, "cond-c1; cond-c2")
+
+    def test_condition_row_keeps_all_ids_aligned_to_its_value(self):
+        candidates = [
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                molecule_label="1",
+                conductance_G0="0.0001",
+                bias_voltage="0.1 V",
+                solvent="TCB",
+            ),
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                molecule_label="1",
+                conductance_G0="2.000000e-04",
+                bias_voltage="0.5 V",
+                solvent="water",
+            ),
+        ]
+        molecules = summarize_molecules(candidates)
+        conditions = build_condition_rows(candidates, molecules)
+
+        self.assertEqual(len(conditions), 2)
+        for candidate, condition in zip(candidates, conditions):
+            self.assertEqual(condition.condition_id, f"cond-{candidate.candidate_id}")
+            self.assertEqual(condition.candidate_id, candidate.candidate_id)
+            self.assertEqual(condition.molecule_row_id, candidate.molecule_row_id)
+            self.assertEqual(condition.structure_row_id, candidate.structure_row_id)
+            self.assertEqual(condition.conductance_G0, candidate.conductance_G0)
+            self.assertEqual(condition.bias_voltage, candidate.bias_voltage)
+            self.assertEqual(condition.solvent, candidate.solvent)
+        self.assertEqual(
+            molecules[0].condition_ids,
+            "; ".join(row.condition_id for row in conditions),
+        )
 
 
 class ExcelSanitizeTests(unittest.TestCase):
@@ -328,6 +749,95 @@ class ExcelWorkbookTests(unittest.TestCase):
             book.sheetnames,
             ["分子电导汇总", "提取结果", "论文相关性", "覆盖情况", "字段说明"],
         )
+
+    def test_seven_sheet_workbook_with_condition_and_structure_tables(self):
+        try:
+            from openpyxl import load_workbook
+        except Exception:  # pragma: no cover - openpyxl optional
+            self.skipTest("openpyxl not installed")
+        candidates = [
+            Candidate(
+                paper_id="p",
+                file_name="p.pdf",
+                candidate_id="c1",
+                molecule_label="1",
+                conductance_G0="1.000000e-04",
+                bias_voltage="0.1 V",
+                solvent="TCB",
+                confidence=0.9,
+                page=2,
+            )
+        ]
+        molecules = summarize_molecules(candidates)
+        conditions = build_condition_rows(candidates, molecules)
+        relevance = judge_relevance(
+            ["a single-molecule junction at 1 G0"], {"paper_id": "p"}
+        )
+        coverage = [
+            {
+                "paper_id": "p",
+                "file_name": "p.pdf",
+                "pages": "1",
+                "candidate_rows": "1",
+                "status": "ok",
+                "notes": "n",
+            }
+        ]
+        structure_rows = [
+            {
+                "row_id": "p#S-1",
+                "paper_id": "p",
+                "file_name": "p.pdf",
+                "molecule_label": "1",
+                "standard_name": "1,4-benzenedithiol",
+                "pubchem_cid": "999",
+                "smiles": "Sc1ccc(S)cc1",
+                "inchi_key": "TEST-KEY",
+                "structure_source": "pubchem",
+                "structure_image": "outputs/structure_images/pubchem_999.png",
+            }
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp) / "workspace"
+            image = (
+                workspace
+                / "outputs"
+                / "structure_images"
+                / "pubchem_999.png"
+            )
+            image.parent.mkdir(parents=True)
+            image.write_bytes(b"corrupt image must not block export")
+            path = Path(tmp) / "out.xlsx"
+            with patch.object(agent1, "WORKSPACE_ROOT", workspace):
+                write_xlsx(
+                    candidates,
+                    path,
+                    relevance=[relevance],
+                    molecules=molecules,
+                    coverage=coverage,
+                    conditions=conditions,
+                    structures=structure_rows,
+                )
+            book = load_workbook(path)
+
+        self.assertEqual(
+            book.sheetnames,
+            [
+                "分子电导汇总",
+                "提取结果",
+                "逐值实验条件",
+                "分子结构",
+                "论文相关性",
+                "覆盖情况",
+                "字段说明",
+            ],
+        )
+        self.assertEqual(book["逐值实验条件"]["A2"].value, conditions[0].condition_id)
+        self.assertEqual(
+            book["逐值实验条件"]["B2"].value,
+            conditions[0].candidate_id,
+        )
+        self.assertEqual(book["分子结构"]["A2"].value, "p#S-1")
 
 
 if __name__ == "__main__":
